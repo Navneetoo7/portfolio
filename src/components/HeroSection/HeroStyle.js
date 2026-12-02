@@ -335,39 +335,42 @@ export const SubTitle = styled.div`
 `;
 
 export const ResumeButton = styled.a`
-  -webkit-appearance: button;
-  -moz-appearance: button;
-  appearance: button;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
-  width: 95%;
-  max-width: 300px;
+  width: fit-content;
+  min-width: 180px;
+  max-width: 100%;
   text-align: center;
-  padding: 16px 0;
+  padding: 12px 28px;
   color: ${({ theme }) => theme.white};
-  border-radius: 20px;
+  border: 1.8px solid ${({ theme }) => theme.primary};
+  border-radius: 12px;
   cursor: pointer;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
+  letter-spacing: 0.01em;
   animation: ${fadeUp} 0.7s ease both;
   animation-delay: 0.34s;
-  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
-  background: linear-gradient(
-    225deg,
-    hsla(271, 100%, 50%, 1) 0%,
-    hsla(294, 100%, 50%, 1) 100%
-  );
-  background-size: 200% 200%;
-  box-shadow: 0 8px 20px rgba(133, 76, 230, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  background: ${({ theme }) => theme.primary};
+  box-shadow: 0 4px 14px rgba(133, 76, 230, 0.22);
 
   &:hover {
-    transform: translateY(-3px) scale(1.03);
-    box-shadow: 0 12px 28px rgba(133, 76, 230, 0.45);
-    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(133, 76, 230, 0.32);
+    background: ${({ theme }) => theme.primary + "EE"};
+  }
+
+  @media (max-width: 960px) {
+    margin: 0 auto;
   }
 
   @media (max-width: 640px) {
-    padding: 14px 0;
-    font-size: 17px;
-    max-width: 260px;
+    padding: 11px 24px;
+    font-size: 15px;
+    min-width: 160px;
   }
 `;
