@@ -70,22 +70,21 @@ export const ThemeButton = styled.button`
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 40px;
+  height: 36px;
   padding: 0 14px;
   margin-right: 12px;
-  border-radius: 20px;
+  border-radius: 12px;
   border: 1.8px solid ${({ theme }) => theme.primary};
-  background: ${({ theme }) =>
-    theme.bg === "#FFFFFF" ? "#111111" : "#FFFFFF"};
-  color: ${({ theme }) =>
-    theme.bg === "#FFFFFF" ? "#FFFFFF" : "#111111"};
+  background: transparent;
+  color: ${({ theme }) => theme.primary};
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
   transition: all 0.2s ease-in-out;
 
   &:hover {
-    opacity: 0.9;
+    background: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.white};
     transform: translateY(-1px);
   }
 
@@ -94,6 +93,7 @@ export const ThemeButton = styled.button`
     padding: 0 8px;
     margin-right: 0;
     font-size: 12px;
+    border-radius: 10px;
   }
 `;
 export const NavItems = styled.ul`
@@ -128,23 +128,27 @@ export const NavLink = styled.a`
 export const GitHubButton = styled.a`
   border: 1.8px solid ${({ theme }) => theme.primary};
   justify-content: center;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  height: 70%;
-  border-radius: 20px;
+  height: 36px;
+  border-radius: 12px;
   color: ${({ theme }) => theme.primary};
   cursor: pointer;
-  padding: 0 20px;
-  font-weight: 500;
+  padding: 0 16px;
+  font-weight: 600;
   text-decoration: none;
-  font-size: 16px;
-  transition: all 0.6s ease-in-out;
+  font-size: 14px;
+  background: transparent;
+  transition: all 0.2s ease-in-out;
   :hover {
     background: ${({ theme }) => theme.primary};
     color: ${({ theme }) => theme.white};
+    transform: translateY(-1px);
   }
   @media screen and (max-width: 768px) {
-    font-size: 14px;
+    height: 30px;
+    font-size: 12px;
+    border-radius: 10px;
   }
 `;
 
@@ -230,21 +234,23 @@ export const MobileMenuLink = styled(LinkR)`
 export const MobileMenuButton = styled.a`
   border: 1.8px solid ${({ theme }) => theme.primary};
   justify-content: center;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  height: 70%;
-  border-radius: 20px;
+  height: 36px;
+  border-radius: 12px;
   color: ${({ theme }) => theme.primary};
   cursor: pointer;
-  padding: 0 20px;
-  font-weight: 500;
+  padding: 0 16px;
+  font-weight: 600;
   text-decoration: none;
-  font-size: 16px;
-  transition: all 0.6s ease-in-out;
+  font-size: 14px;
+  background: transparent;
+  transition: all 0.2s ease-in-out;
 
   :hover {
     background: ${({ theme }) => theme.primary};
     color: ${({ theme }) => theme.white};
+    transform: translateY(-1px);
   }
 `;
 

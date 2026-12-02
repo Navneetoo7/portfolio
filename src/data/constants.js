@@ -10,7 +10,7 @@ export const Bio = {
     "AI Systems Engineer",
   ],
   description:
-    "AI Full Stack Developer with 5+ years building end-to-end products across web and mobile. I build GenAI-powered features with LangChain and OpenAI, design scalable backends with Node.js, NestJS, and FastAPI, and craft polished frontends with React, Next.js, Angular, and React Native — delivering secure, high-performance applications from idea to production.",
+    "AI Full Stack Developer with 6 years building end-to-end products across web and mobile. I build GenAI-powered features with LangChain and OpenAI, design scalable backends with Node.js, NestJS, and FastAPI, and craft polished frontends with React, Next.js, Angular, and React Native — delivering secure, high-performance applications from idea to production.",
   email: "navneetjustin@gmail.com",
   github: "https://github.com/Navneetoo7",
   resume:
@@ -160,7 +160,7 @@ export const skills = [
       {
         name: "AWS",
         image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg",
       },
       {
         name: "Azure",

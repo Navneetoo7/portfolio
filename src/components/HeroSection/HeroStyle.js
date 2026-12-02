@@ -24,24 +24,22 @@ export const HeroContainer = styled.div`
   justify-content: center;
   align-items: center;
   position: relative;
-  padding: 80px 30px;
+  padding: 48px 30px;
   overflow: hidden;
   box-sizing: border-box;
   min-height: calc(100vh - 56px);
   min-height: calc(100dvh - 56px);
   @media (max-width: 960px) {
-    padding: 40px 20px 32px;
+    padding: 32px 20px 28px;
   }
   @media (max-width: 768px) {
-    min-height: calc(100vh - 56px);
-    min-height: calc(100dvh - 56px);
-    padding: 16px 16px 24px;
+    min-height: auto;
+    padding: 20px 20px 36px;
   }
   @media (max-width: 640px) {
-    min-height: calc(100vh - 56px);
-    min-height: calc(100dvh - 56px);
-    padding: 20px 16px 24px;
-    justify-content: center;
+    min-height: auto;
+    padding: 20px 20px 40px;
+    justify-content: flex-start;
   }
   z-index: 1;
 
@@ -97,12 +95,20 @@ export const AmbientGlow = styled.div`
   animation: ${driftC} 18s ease-in-out infinite;
 `;
 
+export const AvatarWrap = styled.div`
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+`;
+
 export const HeroBg = styled.div`
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 420px;
-  height: 420px;
+  width: 145%;
+  height: 145%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -111,16 +117,6 @@ export const HeroBg = styled.div`
   z-index: 0;
   pointer-events: none;
   overflow: visible;
-
-  @media (max-width: 960px) {
-    width: 360px;
-    height: 360px;
-  }
-
-  @media (max-width: 640px) {
-    width: 280px;
-    height: 280px;
-  }
 `;
 
 export const HeroInnerContainer = styled.div`
@@ -245,7 +241,7 @@ export const Img = styled.img`
   }
 
   @media (max-width: 640px) {
-    max-width: 160px;
+    max-width: 140px;
   }
 `;
 
@@ -324,13 +320,15 @@ export const SubTitle = styled.div`
   @media (max-width: 960px) {
     text-align: center;
     margin-bottom: 24px;
+    max-width: 540px;
   }
 
   @media (max-width: 640px) {
     font-size: 14px;
     line-height: 22px;
     margin-bottom: 20px;
-    padding: 0 12px;
+    padding: 0 4px;
+    max-width: 100%;
   }
 `;
 
@@ -338,11 +336,14 @@ export const ResumeButton = styled.a`
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  align-self: center;
   text-decoration: none;
   width: fit-content;
   min-width: 180px;
   max-width: 100%;
   text-align: center;
+  margin-left: auto;
+  margin-right: auto;
   padding: 12px 28px;
   color: ${({ theme }) => theme.white};
   border: 1.8px solid ${({ theme }) => theme.primary};
@@ -364,13 +365,9 @@ export const ResumeButton = styled.a`
     background: ${({ theme }) => theme.primary + "EE"};
   }
 
-  @media (max-width: 960px) {
-    margin: 0 auto;
-  }
-
   @media (max-width: 640px) {
-    padding: 11px 24px;
+    padding: 12px 28px;
     font-size: 15px;
-    min-width: 160px;
+    min-width: 168px;
   }
 `;

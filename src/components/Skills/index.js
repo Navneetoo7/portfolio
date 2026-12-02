@@ -28,11 +28,11 @@ const Wrapper = styled.div`
   box-sizing: border-box;
 
   @media (max-width: 768px) {
-    padding: 0 16px;
+    padding: 0 20px;
   }
 
   @media (max-width: 500px) {
-    padding: 0 14px;
+    padding: 0 20px;
   }
 `;
 
@@ -177,7 +177,7 @@ const Skills = () => {
           <Title>Skills</Title>
           <Desc>
             Technologies I work with across frontend, backend, mobile, and cloud
-            — refined through 5+ years of shipping production software.
+            — refined through 6+ years of shipping production software.
           </Desc>
         </ScrollReveal>
         <SkillsContainer>

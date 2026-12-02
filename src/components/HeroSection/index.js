@@ -11,6 +11,7 @@ import {
   SubTitle,
   ResumeButton,
   HeroBg,
+  AvatarWrap,
   AmbientGlow,
 } from "./HeroStyle";
 // import HeroImg from "../../images/HeroImage.jpg";
@@ -53,13 +54,15 @@ const HeroSection = () => {
           </HeroLeftContainer>
 
           <HeroRightContainer id="Right">
-            <HeroBg>
-              <HeroBgAnimation />
-            </HeroBg>
-            <Img
-              src={ChangedOne}
-              alt="hero-image"
-            />
+            <AvatarWrap>
+              <HeroBg>
+                <HeroBgAnimation />
+              </HeroBg>
+              <Img
+                src={ChangedOne}
+                alt="hero-image"
+              />
+            </AvatarWrap>
           </HeroRightContainer>
         </HeroInnerContainer>
       </HeroContainer>
