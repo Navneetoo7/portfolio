@@ -14,7 +14,7 @@ export const Bio = {
   email: "navneetjustin@gmail.com",
   github: "https://github.com/Navneetoo7",
   resume:
-    "https://drive.google.com/file/d/1i3uvfYFDrVYybbMnIjkamx51LsJo_fGc/view?usp=drivesdk",
+    "https://drive.google.com/file/d/1VzpgmU-GiE5FQjt19yPfr5br_W-a1G4e/view?usp=drivesdk",
   linkedin: "https://www.linkedin.com/in/navneetoo7/",
   insta:
     "https://instagram.com/nef__oo7?utm_source=qr&igshid=NGExMmI2YTkyZg%3D%3D",
