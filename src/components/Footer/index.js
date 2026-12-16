@@ -112,7 +112,8 @@ function Footer() {
           </SocialMediaIcon>
         </SocialMediaIcons>
         <Copyright>
-          &copy; 2026 Navneet Chaurasiya. All rights reserved.
+          &copy; {new Date().getFullYear()} Navneet Chaurasiya. All rights
+          reserved.
         </Copyright>
       </FooterWrapper>
     </FooterContainer>
