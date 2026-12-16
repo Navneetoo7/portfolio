@@ -30,7 +30,7 @@ export const NavbarContainer = styled.div`
   background-color: ${({ theme }) => theme.card_light};
 `;
 
-export const NavLogo = styled(LinkR)`
+export const NavLogo = styled.a`
   width: 80%;
   padding: 0 6px;
   display: flex;
@@ -38,6 +38,7 @@ export const NavLogo = styled(LinkR)`
   align-items: center;
   text-decoration: none;
   color: ${({ theme }) => theme.text_primary};
+  cursor: pointer;
   @media (max-width: 640px) {
     padding: 0 0px;
   }

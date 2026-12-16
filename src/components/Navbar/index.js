@@ -27,19 +27,9 @@ const Navbar = ({ darkMode, setDarkMode }) => {
   return (
     <Nav>
       <NavbarContainer>
-        <NavLogo to="/">
-          <a
-            href="#about"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              color: "inherit",
-              cursor: "pointer",
-              textDecoration: "none",
-            }}
-          >
-            <DiCssdeck size="1.75rem" /> <Span>Navneet</Span>
-          </a>
+        <NavLogo href="#about">
+          <DiCssdeck size="1.75rem" aria-hidden="true" />
+          <Span>Navneet</Span>
         </NavLogo>
         <MobileIcon>
           <ThemeButton
