@@ -7,12 +7,12 @@ export const Bio = {
   headline: "AI Full Stack Developer, specialised in backend & AI systems",
   eyebrow: "Dubai, UAE • Open to Full Stack / Backend Lead roles",
   description:
-    "I'm Navneet Chaurasiya, a Full Stack Developer in Dubai with 6+ years building enterprise web platforms end to end — React/Next.js on the front, NestJS/Node.js, PostgreSQL and Redis at the core, and production AI/RAG assistants on top. My systems have served 60,000+ daily users and cut service calls by 40%.",
+    "I'm Navneet Chaurasiya, a Full Stack Developer in Dubai with 6+ years building enterprise web platforms end to end — React/Next.js on the front, NestJS/Node.js, PostgreSQL and Redis at the core, and production AI/RAG assistants on top. My systems have served 60,000+ daily users and cut support calls by 40%.",
   proofStats: [
     { value: "60,000+", label: "daily users" },
-    { value: "40%", label: "fewer service calls" },
+    { value: "40%", label: "fewer support calls" },
     { value: "99.9%", label: "email delivery reliability" },
-    { value: "4", label: "enterprise apps integrated" },
+    { value: "7", label: "enterprise systems unified" },
   ],
   email: "navneetjustin@gmail.com",
   phone: "+971 50 212 4698",
@@ -26,7 +26,7 @@ export const Bio = {
   resume: `${process.env.PUBLIC_URL || ""}/Navneet-Chaurasiya-Resume.pdf`,
   // Cloud copy (latest Drive share — not used for site download buttons)
   resumeDrive:
-    "https://drive.google.com/file/d/1zTMyu-KAVt5BMJNlFZFEA9pPJbFUBT3f/view?usp=sharing",
+    "https://drive.google.com/file/d/1uBixvrSpfaldrK3EvIyNtlkHXB6iVjfm/view?usp=sharing",
   linkedin: "https://www.linkedin.com/in/navneetoo7/",
 };
 
@@ -118,6 +118,12 @@ export const skills = [
         name: "OpenAI",
         image:
           "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg",
+        darkInvert: true,
+      },
+      {
+        name: "Claude",
+        image:
+          "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/anthropic.svg",
         darkInvert: true,
       },
       {
@@ -253,10 +259,10 @@ export const experiences = [
     points: [
       "Owned AskIT, a production RAG IT support assistant on Microsoft Teams, built with LangChain over a vector database of IT knowledge docs, that answers questions and guides self-service troubleshooting.",
       "Designed Motadata ITSM ticket drafting from AskIT with correct catalog, category, and sub-category when self-help is not enough.",
-      "Led delivery of an enterprise management hub integrating 4 enterprise applications (Adrenalin HR, SmartRecruiters, Oracle ERP, and Salesforce) with in-house Visa Management, Asset Issuance, and Ad hoc Request modules — one portal for HR, recruitment, bill and invoice retrieval, and CRM workflows.",
+      "Led delivery of an enterprise management hub unifying 7 systems into a single portal: 4 integrated enterprise applications (Adrenalin HR, SmartRecruiters, Oracle ERP, and Salesforce) and 3 in-house modules (Visa Management, Asset Issuance, and Ad hoc Requests), covering HR, recruitment, bill and invoice retrieval, and CRM workflows.",
       "Designed NestJS microservices with gRPC and Kong API Gateway plus a Next.js frontend for cross-department workflows.",
       "Engineered an automated email service with Node.js, Redis, Bull Queue, and Azure — achieving 99.9% delivery reliability.",
-      "Built an AI-powered HR Bot for policy Q&A, leave applications, balances, and request tracking.",
+      "Built an AI-powered HR Bot in NestJS with Claude and RAG for policy Q&A, leave applications, balances, and request tracking.",
       "Built a FastAPI pricing/analytics dashboard and an Express.js Oracle ERP barcode invoice download flow.",
     ],
     skills: [
@@ -387,23 +393,23 @@ export const projects = [
     problem:
       "HR policy questions and leave workflows created ticket and email load.",
     built:
-      "Built an AI HR assistant for policy Q&A, leave applications (annual, sick, and other types), balance checks, and request status tracking.",
+      "Built an AI HR assistant in NestJS using RAG over a vector database of HR policy documents with Claude (Anthropic), supporting policy Q&A, leave applications (annual, sick, and other types), balance checks, and request status tracking.",
     // TODO: Add HR Bot usage metrics when available
     result: null,
     confidential: true,
-    tags: ["LangChain", "OpenAI", "RAG", "Microsoft Teams"],
+    tags: ["NestJS", "Claude", "RAG", "Vector Database", "Microsoft Teams"],
   },
   {
     id: 2,
     title: "Enterprise Automation Hub",
-    role: "Backend lead contributor",
+    role: "Backend lead",
     year: "2025–Present",
     problem:
       "HR, recruitment, finance, and operations workflows were fragmented across tools.",
     built:
-      "Led delivery of a NestJS microservices hub (gRPC, Kong API Gateway) with a Next.js frontend integrating Adrenalin HR, SmartRecruiters, Oracle ERP, and Salesforce with in-house Visa Management, Asset Issuance, and Ad hoc Request modules.",
+      "Led delivery of a NestJS microservices hub (gRPC, Kong API Gateway) with a Next.js frontend unifying 7 systems: 4 integrated enterprise applications (Adrenalin HR, SmartRecruiters, Oracle ERP, Salesforce) and 3 in-house modules (Visa Management, Asset Issuance, Ad hoc Requests).",
     result:
-      "4 enterprise applications and 3 in-house modules unified into one platform.",
+      "7 systems unified into one portal (4 enterprise apps + 3 in-house modules).",
     confidential: false,
     tags: ["NestJS", "gRPC", "Kong API Gateway", "Next.js", "PostgreSQL"],
   },
@@ -416,7 +422,7 @@ export const projects = [
       "Banks needed reliable day-to-day ATM operations tooling at high scale.",
     built:
       "Developed mobile and web ATM operations apps, including a one-click self-service ATM reset for custodians, a security-focused Angular console, and React Native Securam lock bridging.",
-    result: "60,000+ daily users; 40% fewer service calls.",
+    result: "60,000+ daily users; 40% fewer support calls.",
     confidential: false,
     tags: ["TypeScript", "React Native", "Angular", "Redux", "Node.js"],
   },
