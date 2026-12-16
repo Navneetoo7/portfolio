@@ -4,25 +4,33 @@ import tapupLogo from "../images/companies/tapup.png";
 
 export const Bio = {
   name: "Navneet Chaurasiya",
-  roles: [
-    "Full Stack Developer",
-    "Cloud-Native & AI Backend Architecture",
-    "Microservices Engineer",
-  ],
+  headline: "Backend Tech Lead building cloud-native AI systems",
+  eyebrow:
+    "Dubai, UAE • Open to Backend Tech Lead / Senior Backend / AI Backend roles",
   description:
-    "AI-focused Full Stack Developer with 6+ years of experience architecting scalable, secure, cloud-native applications using Node.js, NestJS, and FastAPI. Experienced in building GenAI-powered features and enterprise AI chatbots with LangChain, OpenAI (GPT), RAG, and vector databases. Skilled in distributed event-driven microservices, Microsoft Azure, AWS, and modern frontends (React.js, Angular, Next.js) — delivering systems with 99.9% delivery success and 60,000+ daily users.",
+    "I'm Navneet Chaurasiya, a backend-focused engineer with 6+ years building enterprise platforms in Node.js/NestJS, TypeScript, PostgreSQL, Redis, and Azure/AWS. In Dubai, I build production RAG assistants and automation systems; previously, I helped serve 60,000+ daily banking users and cut service calls by 40%.",
+  proofPoints: [
+    "60,000+ daily users",
+    "40% fewer service calls",
+    "99.9% email delivery reliability",
+    "4 enterprise apps integrated",
+    "Dubai-based",
+  ],
   email: "navneetjustin@gmail.com",
+  phone: "+971 502124698",
+  phoneTel: "+971502124698",
+  location: "Dubai, UAE",
+  notice: "30 days' notice",
+  visa: "UAE employee visa",
   github: "https://github.com/Navneetoo7",
-  resume:
-    "https://drive.google.com/file/d/1VzpgmU-GiE5FQjt19yPfr5br_W-a1G4e/view?usp=drivesdk",
+  // Hosted in /public — CRA PUBLIC_URL resolves under /portfolio on GitHub Pages
+  resume: `${process.env.PUBLIC_URL}/Navneet-Chaurasiya-Backend-Tech-Lead-Resume.pdf`,
   linkedin: "https://www.linkedin.com/in/navneetoo7/",
-  insta:
-    "https://instagram.com/nef__oo7?utm_source=qr&igshid=NGExMmI2YTkyZg%3D%3D",
 };
 
 export const skills = [
   {
-    title: "Programming Languages",
+    title: "Backend",
     skills: [
       {
         name: "TypeScript",
@@ -30,66 +38,12 @@ export const skills = [
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
       },
       {
-        name: "JavaScript",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-      },
-      {
-        name: "Python",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-      },
-      {
-        name: "Go",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg",
-      },
-    ],
-  },
-  {
-    title: "Frontend",
-    skills: [
-      {
-        name: "React.js",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-      },
-      {
-        name: "React Native",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-      },
-      {
-        name: "Angular",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg",
-      },
-      {
-        name: "Next.js",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-      },
-      {
-        name: "Redux",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
-      },
-      {
-        name: "TailwindCSS",
-        image: "https://icon.icepanel.io/Technology/svg/Tailwind-CSS.svg",
-      },
-    ],
-  },
-  {
-    title: "Backend",
-    skills: [
-      {
         name: "Node.js",
         image:
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
       },
       {
-        name: "Nest.js",
+        name: "NestJS",
         image:
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg",
       },
@@ -99,28 +53,47 @@ export const skills = [
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
       },
       {
+        name: "Python",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+      },
+      {
         name: "FastAPI",
         image:
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
       },
       {
-        name: "GraphQL",
+        name: "Microservices",
         image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg",
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+      },
+      {
+        name: "gRPC",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grpc/grpc-original.svg",
+      },
+      {
+        name: "Kong API Gateway",
+        image: "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/kong.svg",
+      },
+      {
+        name: "Bull Queue",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg",
+      },
+      {
+        name: "RabbitMQ",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rabbitmq/rabbitmq-original.svg",
       },
       {
         name: "Socket.IO",
         image: "https://socket.io/images/logo.svg",
       },
       {
-        name: "Kafka",
+        name: "System Design",
         image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg",
-      },
-      {
-        name: "RabbitMQ",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rabbitmq/rabbitmq-original.svg",
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg",
       },
     ],
   },
@@ -142,7 +115,12 @@ export const skills = [
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
       },
       {
-        name: "Teams Bots",
+        name: "Vector Databases",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+      },
+      {
+        name: "Microsoft Teams Bots",
         image:
           "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/microsoftteams.svg",
       },
@@ -174,13 +152,8 @@ export const skills = [
     ],
   },
   {
-    title: "DevOps & Tools",
+    title: "DevOps & Cloud",
     skills: [
-      {
-        name: "Git",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-      },
       {
         name: "Docker",
         image:
@@ -201,9 +174,61 @@ export const skills = [
         image:
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg",
       },
+      {
+        name: "CI/CD",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+      },
+      {
+        name: "Git",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+      },
+      {
+        name: "Jest",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg",
+      },
+    ],
+  },
+  {
+    title: "Frontend / Mobile",
+    skills: [
+      {
+        name: "React",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      },
+      {
+        name: "Next.js",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+      },
+      {
+        name: "Angular",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg",
+      },
+      {
+        name: "React Native",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      },
+      {
+        name: "Redux",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
+      },
+      {
+        name: "Tailwind CSS",
+        image: "https://icon.icepanel.io/Technology/svg/Tailwind-CSS.svg",
+      },
     ],
   },
 ];
+
+// Weakly evidenced on this page — listed separately, not as primary chips
+export const alsoWorkedWith = ["Go", "Kafka", "GraphQL"];
 
 export const experiences = [
   {
@@ -213,33 +238,32 @@ export const experiences = [
     company: "Ghobash Group",
     date: "June 2025 - Present",
     desc: "Enterprise automation, AI chatbots, FinTech, and system integration — Dubai, UAE.",
+    // TODO: Confirm team size / services owned at Ghobash for Scope line
+    scope:
+      "Production RAG assistants, enterprise automation hub, and Azure-backed reliability systems.",
     points: [
-      "Built AskIT, an AI-powered IT support assistant on Microsoft Teams using RAG over a vector database of IT knowledge docs to answer questions and guide self-service troubleshooting.",
-      "When self-help does not resolve an issue, AskIT drafts and submits a Motadata ITSM service request with the correct catalog, category, and sub-category.",
-      "Automated password and login resets within AskIT (per security policy) and enabled employees to track ticket status directly in chat.",
-      "Built an AI-powered HR Bot that answers HR policy questions and lets employees apply for leave, check balances, and track request status.",
-      "Led an enterprise management hub unifying Adrenalin HR, SmartRecruiters, Ad hoc Requests, Visa Management, and Asset Issuance — delivering four apps that automate HR, recruitment, finance, and operations workflows.",
-      "Designed NestJS microservices with gRPC and Kong API Gateway (routing, service discovery, rate limiting) plus a Next.js frontend, reducing cross-department workflow time significantly.",
-      "Engineered an automated email service with Node.js, Redis, Bull Queue, Azure Blob Storage, and Azure Communication Services — 99.9% delivery success with scheduling, retries, and fault-tolerant handling.",
-      "Built a FastAPI dashboard for product pricing, purchases, and analytics, and an Express.js barcode solution for Oracle ERP invoice download after scan.",
+      "Owned AskIT, a production RAG IT support assistant on Microsoft Teams that answers from IT knowledge docs and guides self-service troubleshooting.",
+      "Designed Motadata ITSM ticket drafting from AskIT with correct catalog, category, and sub-category when self-help is not enough.",
+      "Led delivery of an enterprise management hub unifying Adrenalin HR, SmartRecruiters, Ad hoc Requests, Visa Management, and Asset Issuance — 4 enterprise applications integrated.",
+      "Designed NestJS microservices with gRPC and Kong API Gateway plus a Next.js frontend for cross-department workflows.",
+      "Engineered an automated email service with Node.js, Redis, Bull Queue, and Azure — achieving 99.9% delivery reliability.",
+      "Built an AI-powered HR Bot for policy Q&A, leave applications, balances, and request tracking.",
+      "Built a FastAPI pricing/analytics dashboard and an Express.js Oracle ERP barcode invoice download flow.",
     ],
     skills: [
-      "Nest.js",
+      "NestJS",
       "Next.js",
       "LangChain",
       "RAG",
       "OpenAI",
       "PostgreSQL",
-      "MySQL",
-      "Socket.IO",
-      "Bull Queue",
       "Redis",
-      "Docker",
+      "Bull Queue",
       "gRPC",
       "Kong",
       "FastAPI",
       "Azure",
-      "Microsoft Teams",
+      "Docker",
     ],
   },
   {
@@ -249,25 +273,23 @@ export const experiences = [
     company: "Voizzit Information Technology LLC",
     date: "February 2024 - June 2025",
     desc: "OTT platform, EdTech, and AI-powered applications — Dubai, UAE.",
+    scope: "Backend microservices for OTT CMS and AI EdTech features on an 18-member international team.",
     points: [
-      "Developed a scalable OTT content management system as part of an 18-member international team, architecting NestJS, PostgreSQL, and Bull Queue microservices for event-driven content delivery.",
-      "Integrated OCR (Tesseract.js) and text-to-speech (ElevenLabs) to power an audiobook feature.",
-      "Built real-time features with Socket.IO and integrated payment gateway solutions for seamless transactions.",
-      "Developed an AI-powered story creation feature for an EdTech platform that lets parents and children create books together.",
-      "Conducted code reviews and maintained high code quality across TypeScript, React.js, Node.js, MySQL, Docker, Redis, and RabbitMQ.",
+      "Architected NestJS, PostgreSQL, and Bull Queue microservices for a scalable OTT content management system.",
+      "Integrated OCR (Tesseract.js) and text-to-speech (ElevenLabs) for audiobook delivery.",
+      "Built real-time Socket.IO features and payment gateway integrations.",
+      "Developed an AI-powered story creation feature for parents and children to co-create books.",
+      "Conducted code reviews across TypeScript, React, Node.js, MySQL, Docker, Redis, and RabbitMQ.",
     ],
     skills: [
-      "Nest.js",
-      "React.js",
+      "NestJS",
       "TypeScript",
       "PostgreSQL",
-      "MySQL",
-      "Socket.IO",
       "Bull Queue",
       "Redis",
       "RabbitMQ",
       "Docker",
-      "Cloudflare",
+      "React",
     ],
   },
   {
@@ -277,10 +299,11 @@ export const experiences = [
     company: "MindSquare | Reliance Industries Limited",
     date: "September 2023 - February 2024",
     desc: "Oil and energy domain applications — Mumbai, India.",
+    // TODO: Add Scope line if service ownership / business-unit count can be confirmed
     points: [
-      "Developed a microservice subscription portal enabling business units to securely access internal services via tokens, using TypeScript, Angular, Node.js, and MySQL.",
-      "Built a maintenance management application for oil and gas equipment with a multi-level approval system.",
-      "Implemented an intelligent equipment risk assessment engine to support maintenance scheduling.",
+      "Developed a microservice subscription portal with token-secured access for internal business units (TypeScript, Angular, Node.js, MySQL).",
+      "Built a maintenance management application for oil and gas equipment with multi-level approvals.",
+      "Implemented an equipment risk assessment engine to support maintenance scheduling.",
     ],
     skills: ["TypeScript", "Angular", "Node.js", "MySQL"],
   },
@@ -291,17 +314,18 @@ export const experiences = [
     company: "Oneture Technologies",
     date: "February 2022 - March 2023",
     desc: "Banking and FinTech ATM operations — Mumbai, India.",
+    scope: "ATM operations platforms serving 60,000+ daily users across multiple banks.",
     points: [
-      "Developed ATM operations management applications serving 60,000+ daily users across multiple banks.",
-      "Reduced service calls by 40% by implementing an innovative workflow solution.",
-      "Built and led a security-focused Angular web application for monitoring ATM operations, scheduling maintenance, and securing access.",
-      "Integrated SDKs with React Native bridging for Securam ATM lock open/close in the U.S., maintaining mobile and web apps with TypeScript, Angular, Redux, and Node.js.",
+      "Owned ATM operations management applications serving 60,000+ daily users across multiple banks.",
+      "Delivered workflow improvements that reduced service calls by 40%.",
+      "Led development of a security-focused Angular web app for ATM monitoring, maintenance scheduling, and access control.",
+      "Integrated React Native bridging for Securam ATM lock open/close in the U.S.",
     ],
     skills: [
       "TypeScript",
       "React Native",
       "Angular",
-      "React.js",
+      "React",
       "Redux",
       "Node.js",
     ],
@@ -312,19 +336,20 @@ export const experiences = [
     role: "Full Stack Developer",
     company: "Tapup",
     date: "November 2020 - February 2022",
-    desc: "E-commerce, hospitality, and services — Mumbai, India.",
+    desc: "E-commerce, hospitality, and caregiving services — Mumbai, India.",
     points: [
-      "Developed an e-commerce platform and a social media application with features similar to Instagram and Clubhouse.",
+      "Developed an e-commerce platform with product, cart, and order flows across web and mobile.",
+      "Built a social networking application with feeds, rooms, and engagement features for hospitality and services users.",
       "Created a cross-platform caregiving services application using React Native and Node.js.",
-      "Implemented complex features using TypeScript, React Native, React.js, Next.js, Redux, Context API, Node.js, and Django.",
+      "Shipped production features with TypeScript, React Native, React, Next.js, Redux, Context API, Node.js, and Django.",
     ],
     skills: [
       "React Native",
       "Next.js",
       "Redux",
-      "Context API",
       "Node.js",
       "Django",
+      "TypeScript",
     ],
   },
 ];
@@ -333,51 +358,87 @@ export const projects = [
   {
     id: 0,
     title: "AskIT — AI IT Support Assistant",
-    description:
-      "Microsoft Teams AI chatbot using RAG over IT knowledge docs; drafts Motadata ITSM tickets and supports password resets and ticket tracking in chat.",
+    role: "Backend / AI owner",
+    // TODO: Confirm year range if different from Ghobash tenure (2025–present)
+    year: "2025–Present",
+    problem:
+      "Employees needed faster IT self-service and accurately filed support tickets.",
+    built:
+      "Owned a Microsoft Teams RAG assistant over IT knowledge docs, with Motadata ITSM drafting, password-reset flows (per policy), and in-chat ticket tracking.",
+    result:
+      // TODO: Add AskIT usage metrics (users, tickets diverted) when available
+      "Internal enterprise system — architecture details available in interview.",
+    confidential: true,
     tags: ["LangChain", "RAG", "OpenAI", "Microsoft Teams", "Motadata"],
   },
   {
     id: 1,
     title: "AI HR Bot",
-    description:
-      "HR policy assistant that answers questions and lets employees apply for leave, check balances, and track request status.",
+    role: "Backend / AI owner",
+    year: "2025–Present",
+    problem:
+      "HR policy questions and leave workflows created ticket and email load.",
+    built:
+      "Built an AI HR assistant for policy Q&A, leave applications (annual, sick, and other types), balance checks, and request status tracking.",
+    result:
+      // TODO: Add HR Bot usage metrics when available
+      "Internal enterprise system — architecture details available in interview.",
+    confidential: true,
     tags: ["LangChain", "OpenAI", "RAG", "Microsoft Teams"],
   },
   {
     id: 2,
     title: "Enterprise Automation Hub",
-    description:
-      "Unified platform integrating HR, recruitment, finance, and operations across four enterprise applications.",
+    role: "Backend lead contributor",
+    year: "2025–Present",
+    problem:
+      "HR, recruitment, finance, and operations workflows were fragmented across tools.",
+    built:
+      "Led delivery of a NestJS microservices hub (gRPC, Kong API Gateway) with a Next.js frontend unifying Adrenalin, SmartRecruiters, Ad hoc Requests, Visa Management, and Asset Issuance.",
+    result: "4 enterprise applications integrated into one platform.",
+    confidential: true,
     tags: ["NestJS", "gRPC", "Kong API Gateway", "Next.js", "PostgreSQL"],
   },
   {
     id: 3,
-    title: "AI-Powered Story Creation Platform",
-    description:
-      "Collaborative storytelling feature for an EdTech platform, letting parents and children co-create books.",
-    tags: ["NestJS", "PostgreSQL", "LangChain", "OpenAI (GPT)", "React.js"],
+    title: "ATM Operations Platform",
+    role: "Software Engineer",
+    year: "2022–2023",
+    problem:
+      "Banks needed reliable day-to-day ATM operations tooling at high scale.",
+    built:
+      "Developed mobile and web ATM operations apps, including a security-focused Angular console and React Native Securam lock bridging.",
+    result: "60,000+ daily users; 40% fewer service calls.",
+    confidential: false,
+    tags: ["TypeScript", "React Native", "Angular", "Redux", "Node.js"],
   },
   {
     id: 4,
-    title: "OTT Content Management System",
-    description:
-      "Scalable content delivery platform with OCR text extraction and AI text-to-speech for an audiobook feature.",
-    tags: ["NestJS", "PostgreSQL", "Bull Queue", "Tesseract.js", "ElevenLabs"],
-  },
-  {
-    id: 5,
     title: "Automated Enterprise Email Service",
-    description:
-      "Fault-tolerant email delivery system with Azure Blob Storage and Communication Services, achieving 99.9% delivery success.",
+    role: "Backend owner",
+    year: "2025–Present",
+    problem:
+      "Nightly billing summaries needed reliable, scheduled email delivery with large attachments.",
+    built:
+      "Engineered a Node.js + Redis + Bull Queue service on Azure with Blob Storage and Communication Services, including retries and fault-tolerant handling.",
+    result: "99.9% email delivery reliability.",
+    confidential: true,
     tags: ["Node.js", "Redis", "Bull Queue", "Azure"],
   },
   {
-    id: 6,
-    title: "ATM Operations Platform",
-    description:
-      "Mobile and web platform for bank staff managing ATM operations, serving 60,000+ daily users; reduced support calls by 40%.",
-    tags: ["TypeScript", "React Native", "Angular", "Redux", "Node.js"],
+    id: 5,
+    title: "OTT Content Management System",
+    role: "Full Stack Developer",
+    year: "2024–2025",
+    problem:
+      "An international team needed scalable content delivery with AI-assisted media features.",
+    built:
+      "Architected NestJS/PostgreSQL/Bull Queue microservices and integrated OCR + ElevenLabs TTS for audiobooks.",
+    result:
+      // TODO: Add OTT scale metrics if shareable
+      "Shipped as part of an 18-member international engineering team.",
+    confidential: false,
+    tags: ["NestJS", "PostgreSQL", "Bull Queue", "Tesseract.js", "ElevenLabs"],
   },
 ];
 
@@ -387,15 +448,38 @@ export const education = [
     img: "https://image-static.collegedunia.com/public/college_data/images/logos/1709543727PHCETLogo21.png?h=71.17&w=71.17&mode=stretch",
     school: "Mumbai University — MES Pillai HOC College of Engineering",
     date: "2020",
-    desc: "Completed Bachelor of Engineering in Computer Engineering with a focus on software development and systems design.",
+    desc: "Bachelor of Engineering in Computer Engineering — software development and systems design foundation.",
     degree: "B.E. in Computer Engineering",
+    primary: true,
   },
   {
     id: 1,
     img: "https://www.vidyavision.com/CollegeUploads/Logos/2017-20-11-15-03-27_VIT.png",
     school: "MSBTE — Vidyalankar Polytechnic",
     date: "2017",
-    desc: "Completed Diploma in Computer Engineering, building a strong foundation in programming and computer systems.",
+    desc: "Diploma in Computer Engineering — programming and computer systems foundation.",
     degree: "Diploma in Computer Engineering",
+    primary: false,
   },
 ];
+
+export const leadership = {
+  architecture: [
+    "Designed NestJS microservices with gRPC and Kong API Gateway for the enterprise automation hub.",
+    "Architected event-driven OTT backend services with NestJS, PostgreSQL, and Bull Queue.",
+    // TODO: List named services owned (Auth, Manager Core, SR Service, etc.) and ownership boundaries
+  ],
+  mentoring: [
+    "Conducted code reviews and maintained high code quality on the Voizzit international team.",
+    // TODO: Add mentoring scope (juniors coached, review cadence) when available
+  ],
+  stakeholders: [
+    "Delivered enterprise automation integrating HR, recruitment, finance, and operations workflows across 4 applications.",
+    // TODO: Add stakeholder forums / product partners if shareable
+  ],
+  reliability: [
+    "Engineered an automated email service with scheduling, retries, and fault-tolerant handling — 99.9% delivery reliability.",
+    "Helped ship ATM operations platforms serving 60,000+ daily users and reducing service calls by 40%.",
+    // TODO: Add on-call / incident ownership examples when available
+  ],
+};

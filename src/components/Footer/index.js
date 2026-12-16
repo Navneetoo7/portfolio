@@ -1,17 +1,14 @@
-import styled from 'styled-components';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import InstagramIcon from '@mui/icons-material/Instagram';
-import GitHubIcon from '@mui/icons-material/GitHub';
-import { Bio } from '../../data/constants';
+import styled from "styled-components";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import { Bio } from "../../data/constants";
 
 const FooterContainer = styled.div`
   width: 100%;
   padding: 2rem 0;
   display: flex;
   justify-content: center;
-  //background: linear-gradient(100.26deg, rgba(0, 102, 255, 0.05) 42.33%, rgba(150, 0, 225, 0.05) 127.07%);
 `;
-
 
 const FooterWrapper = styled.footer`
   width: 100%;
@@ -24,7 +21,8 @@ const FooterWrapper = styled.footer`
   color: ${({ theme }) => theme.text_primary};
 `;
 
-const Logo = styled.h1`
+const Logo = styled.p`
+  margin: 0;
   font-weight: 600;
   font-size: 20px;
   color: ${({ theme }) => theme.primary};
@@ -48,15 +46,19 @@ const Nav = styled.nav`
 `;
 
 const NavLink = styled.a`
-color: ${({ theme }) => theme.text_primary};
+  color: ${({ theme }) => theme.text_primary};
   text-decoration: none;
-  font-size: 1.2rem;
+  font-size: 1rem;
   transition: color 0.2s ease-in-out;
   &:hover {
     color: ${({ theme }) => theme.primary};
   }
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.primary};
+    outline-offset: 3px;
+  }
   @media (max-width: 768px) {
-    font-size: 1rem;
+    font-size: 0.9rem;
   }
 `;
 
@@ -66,13 +68,17 @@ const SocialMediaIcons = styled.div`
 `;
 
 const SocialMediaIcon = styled.a`
-  display: inline-block;
+  display: inline-flex;
   margin: 0 1rem;
   font-size: 1.5rem;
   color: ${({ theme }) => theme.text_primary};
   transition: color 0.2s ease-in-out;
   &:hover {
     color: ${({ theme }) => theme.primary};
+  }
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.primary};
+    outline-offset: 3px;
   }
 `;
 
@@ -90,21 +96,34 @@ function Footer() {
         <Logo>Navneet Chaurasiya</Logo>
         <Nav>
           <NavLink href="#about">About</NavLink>
-          <NavLink href="#skills">Skills</NavLink>
-          <NavLink href="#projects">Projects</NavLink>
           <NavLink href="#experience">Experience</NavLink>
+          <NavLink href="#leadership">Leadership</NavLink>
+          <NavLink href="#projects">Projects</NavLink>
+          <NavLink href="#skills">Skills</NavLink>
           <NavLink href="#education">Education</NavLink>
           <NavLink href="#contact">Contact</NavLink>
         </Nav>
         <SocialMediaIcons>
-          <SocialMediaIcon href={Bio.github} target="_blank" rel="noreferrer"><GitHubIcon /></SocialMediaIcon>
-          <SocialMediaIcon href={Bio.linkedin} target="_blank" rel="noreferrer"><LinkedInIcon /></SocialMediaIcon>
-          <SocialMediaIcon href={Bio.insta} target="_blank" rel="noreferrer"><InstagramIcon /></SocialMediaIcon>
+          <SocialMediaIcon
+            href={Bio.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub profile"
+          >
+            <GitHubIcon />
+          </SocialMediaIcon>
+          <SocialMediaIcon
+            href={Bio.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn profile"
+          >
+            <LinkedInIcon />
+          </SocialMediaIcon>
         </SocialMediaIcons>
         <Copyright>
           &copy; 2026 Navneet Chaurasiya. All rights reserved.
         </Copyright>
-
       </FooterWrapper>
     </FooterContainer>
   );

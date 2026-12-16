@@ -170,23 +170,22 @@ const softPulse = keyframes`
 
 export const HeroLeftContainer = styled.div`
   width: 100%;
-  max-width: 600px;
+  max-width: 640px;
   order: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
   @media (max-width: 960px) {
-    order: 2;
+    order: 1;
     max-width: 100%;
     margin-bottom: 12px;
-    display: flex;
-    flex-direction: column;
     align-items: center;
+    text-align: center;
   }
 
   @media (max-width: 640px) {
-    order: 2;
     margin-bottom: 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
   }
 `;
 
@@ -202,17 +201,13 @@ export const HeroRightContainer = styled.div`
   animation: ${fadeInScale} 0.9s ease both;
   animation-delay: 0.25s;
   @media (max-width: 960px) {
-    order: 1;
+    order: 2;
     max-width: 100%;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
   }
 
   @media (max-width: 640px) {
-    margin-bottom: 4px;
-    flex-direction: column;
-    align-items: center;
+    margin-bottom: 0;
   }
 `;
 
@@ -237,137 +232,208 @@ export const Img = styled.img`
   }
 
   @media (max-width: 960px) {
-    max-width: 220px;
+    max-width: 180px;
   }
 
   @media (max-width: 640px) {
-    max-width: 140px;
+    max-width: 120px;
   }
 `;
 
-export const Title = styled.div`
-  font-weight: 700;
-  font-size: 50px;
-  color: ${({ theme }) => theme.text_primary};
-  line-height: 68px;
-  animation: ${fadeUp} 0.7s ease both;
-  @media (max-width: 960px) {
-    text-align: center;
-    font-size: 42px;
-    line-height: 52px;
-  }
-
-  @media (max-width: 640px) {
-    font-size: 28px;
-    line-height: 34px;
-    margin-bottom: 4px;
-  }
-`;
-
-export const TextLoop = styled.div`
+export const Eyebrow = styled.p`
+  margin: 0 0 10px;
+  font-size: 14px;
   font-weight: 600;
-  font-size: 28px;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  color: ${({ theme }) => theme.text_primary};
-  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: ${({ theme }) => theme.primary};
   animation: ${fadeUp} 0.7s ease both;
-  animation-delay: 0.12s;
-  margin: 8px 0 12px;
+
+  @media (max-width: 640px) {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+`;
+
+export const Title = styled.h1`
+  font-weight: 700;
+  font-size: 42px;
+  color: ${({ theme }) => theme.text_primary};
+  line-height: 1.2;
+  margin: 0 0 14px;
+  animation: ${fadeUp} 0.7s ease both;
 
   @media (max-width: 960px) {
-    justify-content: center;
     text-align: center;
+    font-size: 34px;
   }
 
   @media (max-width: 640px) {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    font-size: 18px;
-    line-height: 1.3;
-    margin: 4px 0 8px;
+    font-size: 26px;
+    line-height: 1.25;
+    margin-bottom: 10px;
   }
 `;
 
-export const Span = styled.span`
-  color: ${({ theme }) => theme.primary};
-  cursor: pointer;
-  display: inline-block;
-  min-height: 1.35em;
-  font-size: 30px;
-  font-weight: 700;
-
-  @media (max-width: 640px) {
-    text-align: center;
-    max-width: 100%;
-    font-size: 20px;
-  }
-`;
-
-export const SubTitle = styled.div`
-  font-size: 20px;
-  line-height: 32px;
-  margin-bottom: 42px;
+export const SubTitle = styled.p`
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0 0 18px;
   color: ${({ theme }) => theme.text_primary + 95};
   animation: ${fadeUp} 0.7s ease both;
-  animation-delay: 0.22s;
-  padding: 0 4px;
+  animation-delay: 0.12s;
+  padding: 0;
 
   @media (max-width: 960px) {
     text-align: center;
-    margin-bottom: 24px;
-    max-width: 540px;
+    max-width: 560px;
   }
 
   @media (max-width: 640px) {
     font-size: 14px;
-    line-height: 22px;
-    margin-bottom: 20px;
-    padding: 0 4px;
-    max-width: 100%;
+    line-height: 1.5;
+    margin-bottom: 14px;
   }
 `;
 
-export const ResumeButton = styled.a`
+export const ProofBar = styled.ul`
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  animation: ${fadeUp} 0.7s ease both;
+  animation-delay: 0.18s;
+
+  @media (max-width: 960px) {
+    justify-content: center;
+  }
+`;
+
+export const ProofItem = styled.li`
+  font-size: 12px;
+  font-weight: 600;
+  color: ${({ theme }) => theme.text_primary};
+  background: ${({ theme }) =>
+    theme.bg === "#FFFFFF"
+      ? "rgba(133, 76, 230, 0.08)"
+      : "rgba(133, 76, 230, 0.18)"};
+  border: 1px solid
+    ${({ theme }) =>
+      theme.bg === "#FFFFFF"
+        ? "rgba(133, 76, 230, 0.22)"
+        : "rgba(133, 76, 230, 0.4)"};
+  border-radius: 999px;
+  padding: 6px 12px;
+
+  @media (max-width: 640px) {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+`;
+
+export const CtaRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  animation: ${fadeUp} 0.7s ease both;
+  animation-delay: 0.24s;
+
+  @media (max-width: 960px) {
+    justify-content: center;
+  }
+
+  .mobile-only-icon {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .mobile-only-icon {
+      display: inline-flex;
+    }
+  }
+`;
+
+const buttonBase = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  align-self: center;
   text-decoration: none;
   width: fit-content;
-  min-width: 180px;
-  max-width: 100%;
   text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 12px 28px;
-  color: ${({ theme }) => theme.white};
-  border: 1.8px solid ${({ theme }) => theme.primary};
+  padding: 11px 18px;
   border-radius: 12px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  animation: ${fadeUp} 0.7s ease both;
-  animation-delay: 0.34s;
   transition: transform 0.2s ease, background-color 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease, color 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid #854ce6;
+    outline-offset: 3px;
+  }
+`;
+
+export const PrimaryButton = styled.a`
+  ${buttonBase}
+  color: ${({ theme }) => theme.white};
+  border: 1.8px solid ${({ theme }) => theme.primary};
   background: ${({ theme }) => theme.primary};
   box-shadow: 0 4px 14px rgba(133, 76, 230, 0.22);
 
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(133, 76, 230, 0.32);
-    background: ${({ theme }) => theme.primary + "EE"};
   }
 
   @media (max-width: 640px) {
-    padding: 12px 28px;
-    font-size: 15px;
-    min-width: 168px;
+    padding: 10px 14px;
+    font-size: 13px;
   }
 `;
+
+export const SecondaryButton = styled.a`
+  ${buttonBase}
+  color: ${({ theme }) => theme.primary};
+  border: 1.8px solid ${({ theme }) => theme.primary};
+  background: transparent;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.white};
+  }
+
+  @media (max-width: 640px) {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+`;
+
+export const IconLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1.8px solid ${({ theme }) => theme.primary};
+  color: ${({ theme }) => theme.primary};
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.white};
+  }
+
+  &:focus-visible {
+    outline: 2px solid #854ce6;
+    outline-offset: 3px;
+  }
+`;
+
+export const ResumeButton = PrimaryButton;

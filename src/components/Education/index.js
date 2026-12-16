@@ -4,7 +4,7 @@ import { education } from "../../data/constants";
 import EducationCard from "../Cards/EducationCard";
 import ScrollReveal from "../ScrollReveal";
 
-const Container = styled.div`
+const Container = styled.section`
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -12,6 +12,7 @@ const Container = styled.div`
   z-index: 1;
   align-items: center;
   padding: 0 0 60px;
+  scroll-margin-top: 72px;
 `;
 
 const Wrapper = styled.div`
@@ -41,7 +42,8 @@ const Header = styled.div`
   margin-bottom: 16px;
 `;
 
-const Title = styled.div`
+const Title = styled.h2`
+  margin: 0;
   font-size: 42px;
   text-align: center;
   font-weight: 600;
@@ -128,8 +130,7 @@ const index = () => {
           <Header>
             <Title>Education</Title>
             <Desc>
-              My education has been a journey of self-discovery and growth. My
-              educational details are as follows.
+              Computer Engineering foundation from Mumbai University.
             </Desc>
           </Header>
         </ScrollReveal>

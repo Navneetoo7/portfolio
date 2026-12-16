@@ -25,22 +25,21 @@ export const NavbarContainer = styled.div`
   height: 100%;
   z-index: 1;
   width: 100%;
-  padding: 0 16px;
+  padding: 0 20px;
   max-width: 1200px;
+  gap: 12px;
   background-color: ${({ theme }) => theme.card_light};
 `;
 
 export const NavLogo = styled(LinkR)`
-  width: 80%;
-  padding: 0 6px;
+  flex: 0 0 auto;
+  padding: 0;
   display: flex;
-  justify-content: start;
+  justify-content: flex-start;
   align-items: center;
   text-decoration: none;
   color: ${({ theme }) => theme.text_primary};
-  @media (max-width: 640px) {
-    padding: 0 0px;
-  }
+  min-width: 0;
 
   svg {
     width: 1.75rem;
@@ -69,41 +68,56 @@ export const ThemeButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   height: 36px;
-  padding: 0 14px;
-  margin-right: 12px;
-  border-radius: 12px;
-  border: 1.8px solid ${({ theme }) => theme.primary};
-  background: transparent;
-  color: ${({ theme }) => theme.primary};
+  min-width: 36px;
+  padding: 0 10px;
+  margin: 0;
+  border-radius: 10px;
+  border: 1.5px solid
+    ${({ theme }) =>
+      theme.bg === "#FFFFFF" ? "rgba(133, 76, 230, 0.35)" : "rgba(133, 76, 230, 0.55)"};
+  background: ${({ theme }) =>
+    theme.bg === "#FFFFFF" ? "rgba(133, 76, 230, 0.06)" : "rgba(133, 76, 230, 0.12)"};
+  color: ${({ theme }) => theme.text_primary};
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  transition: all 0.2s ease-in-out;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 
   &:hover {
-    background: ${({ theme }) => theme.primary};
-    color: ${({ theme }) => theme.white};
-    transform: translateY(-1px);
+    border-color: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.primary};
+    background: ${({ theme }) =>
+      theme.bg === "#FFFFFF" ? "rgba(133, 76, 230, 0.1)" : "rgba(133, 76, 230, 0.2)"};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.primary};
+    outline-offset: 2px;
   }
 
   @media screen and (max-width: 768px) {
-    height: 30px;
+    height: 32px;
+    min-width: 32px;
     padding: 0 8px;
-    margin-right: 0;
     font-size: 12px;
-    border-radius: 10px;
   }
 `;
 export const NavItems = styled.ul`
-  width: 100%;
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 32px;
-  padding: 0 6px;
+  gap: 28px;
+  padding: 0;
+  margin: 0;
   list-style: none;
+  min-width: 0;
+
+  @media screen and (max-width: 960px) {
+    gap: 16px;
+  }
 
   @media screen and (max-width: 768px) {
     display: none;
@@ -120,46 +134,55 @@ export const NavLink = styled.a`
     color: ${({ theme }) => theme.primary};
   }
 
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.primary};
+    outline-offset: 3px;
+  }
+
   &.active {
     border-bottom: 2px solid ${({ theme }) => theme.primary};
   }
 `;
 
 export const GitHubButton = styled.a`
-  border: 1.8px solid ${({ theme }) => theme.primary};
+  border: 1.5px solid ${({ theme }) => theme.primary};
   justify-content: center;
   display: inline-flex;
   align-items: center;
   height: 36px;
-  border-radius: 12px;
-  color: ${({ theme }) => theme.primary};
+  border-radius: 10px;
+  color: ${({ theme }) => theme.white};
   cursor: pointer;
-  padding: 0 16px;
+  padding: 0 14px;
   font-weight: 600;
   text-decoration: none;
-  font-size: 14px;
-  background: transparent;
-  transition: all 0.2s ease-in-out;
+  font-size: 13px;
+  white-space: nowrap;
+  background: ${({ theme }) => theme.primary};
+  transition: opacity 0.2s ease, transform 0.2s ease;
   :hover {
-    background: ${({ theme }) => theme.primary};
-    color: ${({ theme }) => theme.white};
+    opacity: 0.92;
     transform: translateY(-1px);
   }
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.primary};
+    outline-offset: 2px;
+  }
   @media screen and (max-width: 768px) {
-    height: 30px;
+    height: 32px;
     font-size: 12px;
-    border-radius: 10px;
+    padding: 0 12px;
   }
 `;
 
 export const ButtonContainer = styled.div`
-  width: 80%;
+  flex: 0 0 auto;
   height: 100%;
   display: flex;
-  justify-content: end;
+  justify-content: flex-end;
   align-items: center;
-  padding: 0 6px;
-  gap: 4px;
+  padding: 0;
+  gap: 8px;
   @media screen and (max-width: 768px) {
     display: none;
   }
@@ -182,26 +205,49 @@ export const MobileIcon = styled.div`
 `;
 
 export const MobileMenu = styled.div`
-  display: flex;
+  display: ${({ isOpen }) => (isOpen ? "flex" : "none")};
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 16px;
   position: absolute;
   top: 56px;
   right: 0;
   width: 100%;
-  padding: 12px 40px 24px 40px;
-  background: ${({ theme }) => theme.card_light + 99};
-  transition: all 0.6s ease-in-out;
-  transform: ${({ isOpen }) =>
-    isOpen ? "translateY(0)" : "translateY(-100%)"};
-  border-radius: 0 0 20px 20px;
-  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.2);
-  opacity: ${({ isOpen }) => (isOpen ? "100%" : "0")};
+  padding: 20px 28px 28px;
+  background: ${({ theme }) => theme.card_light};
+  transition: opacity 0.25s ease-in-out;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  border-top: 1px solid
+    ${({ theme }) =>
+      theme.bg === "#FFFFFF"
+        ? "rgba(0, 0, 0, 0.08)"
+        : "rgba(255, 255, 255, 0.08)"};
+  opacity: ${({ isOpen }) => (isOpen ? "1" : "0")};
   z-index: ${({ isOpen }) => (isOpen ? "1000" : "-1000")};
+  pointer-events: ${({ isOpen }) => (isOpen ? "auto" : "none")};
 
   @media screen and (max-width: 768px) {
     top: 48px;
+  }
+`;
+
+export const MobileClose = styled.button`
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid ${({ theme }) => theme.primary};
+  background: transparent;
+  color: ${({ theme }) => theme.text_primary};
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.primary};
+    outline-offset: 2px;
   }
 `;
 

@@ -11,6 +11,7 @@ import Footer from "./components/Footer";
 import Experience from "./components/Experience";
 import Education from "./components/Education";
 import Contact from "./components/Contact";
+import Leadership from "./components/Leadership";
 import styled from "styled-components";
 
 const Body = styled.div`
@@ -76,6 +77,12 @@ const Wrapper = styled.div`
       transform: translate(0, 0);
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      animation: none;
+    }
+  }
 `;
 
 function App() {
@@ -88,9 +95,10 @@ function App() {
         <Body>
           <HeroSection />
           <Wrapper>
-            <Skills />
-            <Projects />
             <Experience />
+            <Leadership />
+            <Projects />
+            <Skills />
           </Wrapper>
           <Wrapper>
             <Education />

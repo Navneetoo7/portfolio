@@ -39,7 +39,7 @@ const Card = styled.div`
   margin: 0 auto;
   border-radius: 10px;
   box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
-  padding: 12px 16px;
+  padding: ${({ $primary }) => ($primary ? "16px 18px" : "10px 14px")};
   justify-content: space-between;
   position: relative;
   overflow: hidden;
@@ -48,6 +48,7 @@ const Card = styled.div`
   gap: 12px;
   transition: all 0.3s ease-in-out;
   background: ${({ theme }) => theme.card};
+  opacity: ${({ $primary }) => ($primary ? 1 : 0.92)};
   &:hover {
     box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2);
     transform: translateY(-5px);
@@ -96,17 +97,17 @@ const Body = styled.div`
 `;
 
 const Name = styled.div`
-  font-size: 20px;
+  font-size: ${({ $primary }) => ($primary ? "20px" : "16px")};
   font-weight: 700;
   color: ${({ theme }) => theme.text_primary};
   line-height: 1.3;
   @media only screen and (max-width: 768px) {
-    font-size: 16px;
+    font-size: ${({ $primary }) => ($primary ? "16px" : "14px")};
   }
 `;
 
 const Degree = styled.div`
-  font-size: 15px;
+  font-size: ${({ $primary }) => ($primary ? "15px" : "13px")};
   font-weight: 600;
   color: ${({ theme }) => theme.primary};
   margin-top: 2px;
@@ -140,17 +141,22 @@ const EducationCard = ({ education }) => {
     education.school || "School"
   )}&background=854CE6&color=fff&size=128&bold=true`;
 
+  const primary = Boolean(education.primary);
+
   return (
-    <Card>
+    <Card $primary={primary}>
       <Top>
         <Image
           src={imgSrc || fallback}
-          alt={education.school}
+          alt={`${education.school} logo`}
+          width={50}
+          height={50}
+          loading="lazy"
           onError={() => setImgSrc(fallback)}
         />
         <Body>
-          <Name>{education.school}</Name>
-          <Degree>{education.degree}</Degree>
+          <Name $primary={primary}>{education.school}</Name>
+          <Degree $primary={primary}>{education.degree}</Degree>
           <Date>{education.date}</Date>
         </Body>
       </Top>

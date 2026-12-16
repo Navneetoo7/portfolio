@@ -12,6 +12,23 @@ html{
   scroll-behavior: smooth;
 }
 
+section[id],
+div[id="about"],
+div[id="skills"],
+div[id="experience"],
+div[id="education"],
+div[id="projects"],
+div[id="contact"],
+div[id="leadership"] {
+  scroll-margin-top: 72px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #854ce6;
+  outline-offset: 3px;
+}
+
 body{
   margin: 0px !important;
   padding: 0;

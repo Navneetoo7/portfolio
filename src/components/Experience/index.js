@@ -4,7 +4,7 @@ import ExperienceCard from "../Cards/ExperienceCard";
 import { experiences } from "../../data/constants";
 import ScrollReveal from "../ScrollReveal";
 
-const Container = styled.div`
+const Container = styled.section`
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -12,6 +12,7 @@ const Container = styled.div`
   z-index: 1;
   align-items: center;
   padding: 24px 0 40px;
+  scroll-margin-top: 72px;
   @media (max-width: 960px) {
     padding: 12px 0 32px;
   }
@@ -45,7 +46,8 @@ const Header = styled.div`
   margin-bottom: 16px;
 `;
 
-const Title = styled.div`
+const Title = styled.h2`
+  margin: 0;
   font-size: 42px;
   text-align: center;
   font-weight: 600;
@@ -130,10 +132,10 @@ const index = () => {
       <Wrapper>
         <ScrollReveal>
           <Header>
-            <Title>Experience</Title>
+            <Title>Selected Impact / Experience</Title>
             <Desc>
-              My work experience as a software engineer and working on different
-              companies and projects.
+              Backend and AI systems across enterprise automation, FinTech,
+              OTT/EdTech, and banking.
             </Desc>
           </Header>
         </ScrollReveal>

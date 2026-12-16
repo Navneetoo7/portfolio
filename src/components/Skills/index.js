@@ -1,9 +1,9 @@
 import React from "react";
 import styled, { keyframes } from "styled-components";
-import { skills } from "../../data/constants";
+import { alsoWorkedWith, skills } from "../../data/constants";
 import ScrollReveal from "../ScrollReveal";
 
-const Container = styled.div`
+const Container = styled.section`
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -13,6 +13,7 @@ const Container = styled.div`
   width: 100%;
   padding: 16px 0 24px;
   box-sizing: border-box;
+  scroll-margin-top: 72px;
 `;
 
 const Wrapper = styled.div`
@@ -30,13 +31,10 @@ const Wrapper = styled.div`
   @media (max-width: 768px) {
     padding: 0 20px;
   }
-
-  @media (max-width: 500px) {
-    padding: 0 20px;
-  }
 `;
 
-export const Title = styled.div`
+export const Title = styled.h2`
+  margin: 0;
   font-size: 42px;
   text-align: center;
   font-weight: 600;
@@ -48,11 +46,11 @@ export const Title = styled.div`
   }
 `;
 
-export const Desc = styled.div`
+export const Desc = styled.p`
+  margin: 0 auto;
   font-size: 18px;
   text-align: center;
   max-width: 640px;
-  margin: 0 auto;
   padding: 0 8px;
   line-height: 1.5;
   color: ${({ theme }) => theme.text_secondary};
@@ -106,17 +104,24 @@ const Skill = styled.div`
     max-width: 100%;
     padding: 16px 20px;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
+  }
 `;
 
-const SkillTitle = styled.h2`
-  font-size: 28px;
+const SkillTitle = styled.h3`
+  margin: 0 0 20px;
+  font-size: 22px;
   font-weight: 600;
   color: ${({ theme }) => theme.text_secondary};
-  margin-bottom: 20px;
   text-align: center;
 
   @media (max-width: 768px) {
-    font-size: 22px;
+    font-size: 18px;
     margin-bottom: 14px;
   }
 `;
@@ -126,7 +131,7 @@ const SkillList = styled.div`
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 8px;
 `;
 
 const SkillItem = styled.div`
@@ -157,6 +162,10 @@ const SkillItem = styled.div`
     font-size: 14px;
     padding: 8px 12px;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 `;
 
 const SkillImage = styled.img`
@@ -169,6 +178,19 @@ const SkillImage = styled.img`
   }
 `;
 
+const Also = styled.p`
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: ${({ theme }) => theme.text_secondary};
+  max-width: 720px;
+  line-height: 1.5;
+
+  strong {
+    color: ${({ theme }) => theme.text_primary};
+  }
+`;
+
 const Skills = () => {
   return (
     <Container id="skills">
@@ -176,8 +198,8 @@ const Skills = () => {
         <ScrollReveal>
           <Title>Skills</Title>
           <Desc>
-            Technologies I work with across frontend, backend, mobile, and cloud
-            — refined through 6+ years of shipping production software.
+            Backend-first stack across NestJS, cloud, data, and production RAG —
+            refined through 6+ years of shipping enterprise software.
           </Desc>
         </ScrollReveal>
         <SkillsContainer>
@@ -187,7 +209,13 @@ const Skills = () => {
               <SkillList>
                 {skill.skills.map((item, itemIndex) => (
                   <SkillItem key={item.name} delay={itemIndex * 40}>
-                    <SkillImage src={item.image} alt={item.name} />
+                    <SkillImage
+                      src={item.image}
+                      alt=""
+                      width={24}
+                      height={24}
+                      loading="lazy"
+                    />
                     {item.name}
                   </SkillItem>
                 ))}
@@ -195,6 +223,9 @@ const Skills = () => {
             </Skill>
           ))}
         </SkillsContainer>
+        <Also>
+          <strong>Also worked with:</strong> {alsoWorkedWith.join(", ")}
+        </Also>
       </Wrapper>
     </Container>
   );

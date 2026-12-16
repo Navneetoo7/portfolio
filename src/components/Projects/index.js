@@ -3,7 +3,7 @@ import styled from "styled-components";
 import { projects } from "../../data/constants";
 import ScrollReveal from "../ScrollReveal";
 
-const Container = styled.div`
+const Container = styled.section`
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -13,6 +13,7 @@ const Container = styled.div`
   width: 100%;
   padding: 24px 0 40px;
   box-sizing: border-box;
+  scroll-margin-top: 72px;
 
   @media (max-width: 960px) {
     padding: 12px 0 32px;
@@ -36,7 +37,8 @@ const Wrapper = styled.div`
   }
 `;
 
-const Title = styled.div`
+const Title = styled.h2`
+  margin: 0;
   font-size: 42px;
   text-align: center;
   font-weight: 600;
@@ -48,11 +50,11 @@ const Title = styled.div`
   }
 `;
 
-const Desc = styled.div`
+const Desc = styled.p`
+  margin: 0 auto;
   font-size: 18px;
   text-align: center;
   max-width: 640px;
-  margin: 0 auto;
   padding: 0 8px;
   line-height: 1.5;
   color: ${({ theme }) => theme.text_secondary};
@@ -75,7 +77,7 @@ const CardContainer = styled.div`
   }
 `;
 
-const Card = styled.div`
+const Card = styled.article`
   width: 100%;
   max-width: 500px;
   background: ${({ theme }) => theme.card};
@@ -85,7 +87,7 @@ const Card = styled.div`
   padding: 22px 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   box-sizing: border-box;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 
@@ -97,6 +99,13 @@ const Card = styled.div`
   @media (max-width: 768px) {
     max-width: 100%;
     padding: 18px 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
   }
 `;
 
@@ -112,12 +121,23 @@ const ProjectTitle = styled.h3`
   }
 `;
 
-const ProjectDesc = styled.p`
+const Meta = styled.p`
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: ${({ theme }) => theme.primary};
+`;
+
+const Block = styled.p`
   margin: 0;
   font-size: 14px;
   line-height: 1.55;
   color: ${({ theme }) => theme.text_secondary};
-  flex: 1;
+
+  strong {
+    color: ${({ theme }) => theme.text_primary};
+    font-weight: 600;
+  }
 
   @media (max-width: 768px) {
     font-size: 13px;
@@ -147,15 +167,33 @@ const Projects = () => {
         <ScrollReveal>
           <Title>Projects</Title>
           <Desc>
-            Selected work across enterprise platforms, AI products, and
-            high-scale systems.
+            Selected backend and AI systems — problem, ownership, stack, and
+            measured results only where available.
           </Desc>
         </ScrollReveal>
         <CardContainer>
           {projects.map((project) => (
             <Card key={project.id}>
               <ProjectTitle>{project.title}</ProjectTitle>
-              <ProjectDesc>{project.description}</ProjectDesc>
+              <Meta>
+                {project.role}
+                {project.year ? ` • ${project.year}` : ""}
+              </Meta>
+              <Block>
+                <strong>Problem:</strong> {project.problem}
+              </Block>
+              <Block>
+                <strong>Built / owned:</strong> {project.built}
+              </Block>
+              <Block>
+                <strong>Result:</strong> {project.result}
+              </Block>
+              {project.confidential && (
+                <Block>
+                  Internal enterprise system — architecture details available in
+                  interview.
+                </Block>
+              )}
               <Tags>
                 {project.tags.map((tag) => (
                   <Tag key={tag}>{tag}</Tag>

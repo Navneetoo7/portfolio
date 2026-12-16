@@ -1,17 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
 import styled from "styled-components";
-
-const Document = styled.img`
-  display: none;
-  height: 70px;
-  width: fit-content;
-  background-color: #000;
-  border-radius: 10px;
-  &:hover {
-    cursor: pointer;
-    opacity: 0.8;
-  }
-`;
 
 const Description = styled.div`
   width: 100%;
@@ -36,6 +24,23 @@ const Summary = styled.p`
   }
 `;
 
+const Scope = styled.p`
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: ${({ theme }) => theme.text_primary};
+  font-weight: 500;
+
+  span {
+    color: ${({ theme }) => theme.primary};
+    font-weight: 700;
+  }
+
+  @media only screen and (max-width: 768px) {
+    font-size: 12px;
+  }
+`;
+
 const Points = styled.ul`
   margin: 0;
   padding-left: 18px;
@@ -52,7 +57,7 @@ const Point = styled.li`
   }
 `;
 
-const Card = styled.div`
+const Card = styled.article`
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
@@ -68,7 +73,9 @@ const Card = styled.div`
   transition: all 0.3s ease-in-out;
   border: 1px solid
     ${({ theme }) =>
-      theme.bg === "#FFFFFF" ? "rgba(133, 76, 230, 0.25)" : "rgba(133, 76, 230, 0.45)"};
+      theme.bg === "#FFFFFF"
+        ? "rgba(133, 76, 230, 0.25)"
+        : "rgba(133, 76, 230, 0.45)"};
   box-shadow: ${({ theme }) =>
     theme.bg === "#FFFFFF"
       ? "0 8px 24px rgba(23, 92, 230, 0.08)"
@@ -85,6 +92,13 @@ const Card = styled.div`
   @media only screen and (max-width: 768px) {
     padding: 12px;
     gap: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
   }
 `;
 
@@ -116,13 +130,14 @@ const Body = styled.div`
   flex-direction: column;
 `;
 
-const Role = styled.div`
-  font-size: 30px;
+const Role = styled.h3`
+  margin: 0;
+  font-size: 26px;
   font-weight: 700;
   color: ${({ theme }) => theme.text_primary};
   line-height: 1.3;
   @media only screen and (max-width: 768px) {
-    font-size: 22px;
+    font-size: 20px;
   }
 `;
 
@@ -171,10 +186,14 @@ const Skill = styled.div`
   font-weight: 500;
   color: ${({ theme }) => theme.text_primary};
   background: ${({ theme }) =>
-    theme.bg === "#FFFFFF" ? "rgba(133, 76, 230, 0.08)" : "rgba(133, 76, 230, 0.18)"};
+    theme.bg === "#FFFFFF"
+      ? "rgba(133, 76, 230, 0.08)"
+      : "rgba(133, 76, 230, 0.18)"};
   border: 1px solid
     ${({ theme }) =>
-      theme.bg === "#FFFFFF" ? "rgba(133, 76, 230, 0.2)" : "rgba(133, 76, 230, 0.35)"};
+      theme.bg === "#FFFFFF"
+        ? "rgba(133, 76, 230, 0.2)"
+        : "rgba(133, 76, 230, 0.35)"};
   border-radius: 999px;
   padding: 5px 10px;
   @media only screen and (max-width: 768px) {
@@ -183,57 +202,24 @@ const Skill = styled.div`
   }
 `;
 
-const Toggle = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  margin-top: 10px;
-  margin-bottom: 2px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 8px 16px;
-  border-radius: 8px;
-  border: 1px solid
-    ${({ theme }) =>
-      theme.bg === "#FFFFFF" ? "rgba(0, 0, 0, 0.18)" : "rgba(255, 255, 255, 0.28)"};
-  background: ${({ theme }) =>
-    theme.bg === "#FFFFFF" ? "#111111" : "#FFFFFF"};
-  color: ${({ theme }) =>
-    theme.bg === "#FFFFFF" ? "#FFFFFF" : "#111111"};
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  width: fit-content;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-    opacity: 0.92;
-  }
-
-  @media only screen and (max-width: 768px) {
-    font-size: 12px;
-    padding: 7px 14px;
-  }
-`;
-
 const ExperienceCard = ({ experience }) => {
-  const [expanded, setExpanded] = useState(false);
-  const [imgSrc, setImgSrc] = useState(experience.img);
+  const [imgSrc, setImgSrc] = React.useState(experience.img);
   const fallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(
     experience.company || "Company"
   )}&background=854CE6&color=fff&size=128&bold=true`;
-  const points = experience.points || (experience.desc ? [experience.desc] : []);
-  const canToggle = points.length > 2;
+  const points = experience.points || [];
+  // Show up to 4 bullets by default; remaining stay expanded (no Read more hide)
+  const visiblePoints = points.slice(0, 4);
 
   return (
     <Card>
       <Top>
         <Image
           src={imgSrc || fallback}
-          alt={experience.company}
+          alt={`${experience.company} logo`}
+          width={50}
+          height={50}
+          loading="lazy"
           onError={() => setImgSrc(fallback)}
         />
         <Body>
@@ -244,17 +230,17 @@ const ExperienceCard = ({ experience }) => {
       </Top>
       <Description>
         {experience.desc && <Summary>{experience.desc}</Summary>}
-        {points.length > 0 && (
+        {experience.scope && (
+          <Scope>
+            <span>Scope:</span> {experience.scope}
+          </Scope>
+        )}
+        {visiblePoints.length > 0 && (
           <Points>
-            {(expanded || !canToggle ? points : points.slice(0, 2)).map((point) => (
+            {visiblePoints.map((point) => (
               <Point key={point}>{point}</Point>
             ))}
           </Points>
-        )}
-        {canToggle && (
-          <Toggle type="button" onClick={() => setExpanded((v) => !v)}>
-            {expanded ? "Show less" : "Read more"}
-          </Toggle>
         )}
         {experience?.skills && (
           <Skills>
@@ -267,11 +253,6 @@ const ExperienceCard = ({ experience }) => {
           </Skills>
         )}
       </Description>
-      {experience.doc && (
-        <a href={experience.doc} target="new" rel="noreferrer">
-          <Document src={experience.doc} alt="document" />
-        </a>
-      )}
     </Card>
   );
 };
