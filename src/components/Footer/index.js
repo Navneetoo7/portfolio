@@ -5,87 +5,73 @@ import { Bio } from "../../data/constants";
 
 const FooterContainer = styled.div`
   width: 100%;
-  padding: 2rem 0;
+  padding: 40px 20px;
   display: flex;
   justify-content: center;
+  border-top: 1px solid
+    ${({ theme }) =>
+      theme.bg === "#F7F7FB" ? theme.border : "rgba(255, 255, 255, 0.06)"};
 `;
 
 const FooterWrapper = styled.footer`
   width: 100%;
-  max-width: 1200px;
+  max-width: 1120px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   align-items: center;
-  padding: 1rem;
   color: ${({ theme }) => theme.text_primary};
 `;
 
 const Logo = styled.p`
   margin: 0;
-  font-weight: 600;
-  font-size: 20px;
-  color: ${({ theme }) => theme.primary};
+  font-weight: 700;
+  font-size: 18px;
+  color: #a78bfa;
 `;
 
 const Nav = styled.nav`
-  width: 100%;
-  max-width: 800px;
-  margin-top: 0.5rem;
   display: flex;
-  flex-direction: row;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 14px 18px;
   justify-content: center;
-  @media (max-width: 768px) {
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
-    text-align: center;
-    font-size: 12px;
-  }
 `;
 
 const NavLink = styled.a`
   color: ${({ theme }) => theme.text_primary};
   text-decoration: none;
-  font-size: 1rem;
-  transition: color 0.2s ease-in-out;
+  font-size: 14px;
+
   &:hover {
-    color: ${({ theme }) => theme.primary};
-  }
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.primary};
-    outline-offset: 3px;
-  }
-  @media (max-width: 768px) {
-    font-size: 0.9rem;
+    color: #a78bfa;
   }
 `;
 
 const SocialMediaIcons = styled.div`
   display: flex;
-  margin-top: 1rem;
+  gap: 8px;
 `;
 
 const SocialMediaIcon = styled.a`
   display: inline-flex;
-  margin: 0 1rem;
-  font-size: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   color: ${({ theme }) => theme.text_primary};
-  transition: color 0.2s ease-in-out;
+  border: 1px solid ${({ theme }) => theme.border || "rgba(255,255,255,.08)"};
+
   &:hover {
-    color: ${({ theme }) => theme.primary};
-  }
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.primary};
-    outline-offset: 3px;
+    color: #a78bfa;
+    border-color: #a78bfa;
   }
 `;
 
 const Copyright = styled.p`
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.soft2};
+  margin: 0;
+  font-size: 13px;
+  color: #8e89a3;
   text-align: center;
 `;
 
@@ -110,7 +96,7 @@ function Footer() {
             rel="noreferrer"
             aria-label="GitHub profile"
           >
-            <GitHubIcon />
+            <GitHubIcon fontSize="small" />
           </SocialMediaIcon>
           <SocialMediaIcon
             href={Bio.linkedin}
@@ -118,7 +104,7 @@ function Footer() {
             rel="noreferrer"
             aria-label="LinkedIn profile"
           >
-            <LinkedInIcon />
+            <LinkedInIcon fontSize="small" />
           </SocialMediaIcon>
         </SocialMediaIcons>
         <Copyright>

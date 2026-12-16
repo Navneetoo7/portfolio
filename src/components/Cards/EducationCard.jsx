@@ -1,165 +1,105 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 
-const Document = styled.img`
-  display: none;
-  height: 70px;
-  width: fit-content;
-  background-color: #000;
-  border-radius: 10px;
-  &:hover {
-    cursor: pointer;
-    opacity: 0.8;
-  }
-`;
-
-// const Description = styled.div`
-//     width: 100%;
-//     font-size: 15px;
-//     font-weight: 400;
-//     color: ${({ theme }) => theme.text_primary + 99};
-//     margin-bottom: 10px;
-//     @media only screen and (max-width: 768px){
-//         font-size: 12px;
-//     }
-// `
-
-const Span = styled.span`
-  overflow: hidden;
-  display: -webkit-box;
-  max-width: 100%;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  text-overflow: ellipsis;
-`;
-
-const Card = styled.div`
+const Card = styled.article`
   width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
-  border-radius: 10px;
-  box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
-  padding: ${({ $primary }) => ($primary ? "16px 18px" : "10px 14px")};
-  justify-content: space-between;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  transition: all 0.3s ease-in-out;
+  border-radius: 16px;
+  padding: 18px;
   background: ${({ theme }) => theme.card};
-  opacity: ${({ $primary }) => ($primary ? 1 : 0.92)};
-  &:hover {
-    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2);
-    transform: translateY(-5px);
-  }
-  @media only screen and (max-width: 768px) {
-    padding: 10px;
-    gap: 8px;
-  }
-
-  &:hover ${Document} {
-    display: flex;
-  }
-
-  &:hover ${Span} {
-    overflow: visible;
-    -webkit-line-clamp: unset;
-  }
-  border: 0.1px solid #854ce6;
-`;
-
-const Top = styled.div`
-  width: 100%;
+  border: 1px solid ${({ theme }) => theme.border || "rgba(255,255,255,.08)"};
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
   display: flex;
-  gap: 12px;
+  gap: 14px;
+  align-items: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(139, 92, 246, 0.45);
+  }
 `;
 
 const Image = styled.img`
-  height: 50px;
-  width: 50px;
+  height: 44px;
+  width: 44px;
   object-fit: contain;
-  background-color: #fff;
-  border-radius: 10px;
-  margin-top: 4px;
-  padding: 4px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 6px;
   flex-shrink: 0;
-  @media only screen and (max-width: 768px) {
-    height: 40px;
-    width: 40px;
-  }
 `;
 
 const Body = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
+  flex: 1;
+  min-width: 0;
 `;
 
-const Name = styled.div`
-  font-size: ${({ $primary }) => ($primary ? "20px" : "16px")};
-  font-weight: 700;
+const TopRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+`;
+
+const Name = styled.h3`
+  margin: 0;
+  font-size: ${({ $primary }) => ($primary ? "16px" : "15px")};
+  font-weight: 600;
   color: ${({ theme }) => theme.text_primary};
-  line-height: 1.3;
-  @media only screen and (max-width: 768px) {
-    font-size: ${({ $primary }) => ($primary ? "16px" : "14px")};
-  }
+  line-height: 1.35;
+`;
+
+const Year = styled.span`
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12.5px;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.chip_bg || "rgba(139, 92, 246, 0.1)"};
+  color: ${({ theme }) => theme.chip_text || "#d6bcfa"};
+  white-space: nowrap;
+  flex-shrink: 0;
 `;
 
 const Degree = styled.div`
-  font-size: ${({ $primary }) => ($primary ? "15px" : "13px")};
-  font-weight: 600;
-  color: ${({ theme }) => theme.primary};
-  margin-top: 2px;
-  @media only screen and (max-width: 768px) {
-    font-size: 13px;
-  }
-`;
-
-const Date = styled.div`
-  font-size: 13px;
-  font-weight: 500;
-  color: ${({ theme }) => theme.text_secondary};
   margin-top: 4px;
-  @media only screen and (max-width: 768px) {
-    font-size: 12px;
-  }
+  font-size: 14.5px;
+  color: #a78bfa;
+  font-weight: 600;
 `;
 
-// const Grade = styled.div`
-//   font-size: 14px;
-//   font-weight: 500;
-//   color: ${({ theme }) => theme.text_secondary + 99};
-//   @media only screen and (max-width: 768px) {
-//     font-size: 12px;
-//   }
-// `;
+const Loc = styled.div`
+  margin-top: 4px;
+  font-size: 13px;
+  color: ${({ theme }) => theme.text_muted || theme.text_secondary};
+`;
 
 const EducationCard = ({ education }) => {
   const [imgSrc, setImgSrc] = useState(education.img);
   const fallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(
     education.school || "School"
   )}&background=854CE6&color=fff&size=128&bold=true`;
-
   const primary = Boolean(education.primary);
 
   return (
-    <Card $primary={primary}>
-      <Top>
-        <Image
-          src={imgSrc || fallback}
-          alt={`${education.school} logo`}
-          width={50}
-          height={50}
-          loading="lazy"
-          onError={() => setImgSrc(fallback)}
-        />
-        <Body>
+    <Card>
+      <Image
+        src={imgSrc || fallback}
+        alt={`${education.school} logo`}
+        width={44}
+        height={44}
+        loading="lazy"
+        onError={() => setImgSrc(fallback)}
+      />
+      <Body>
+        <TopRow>
           <Name $primary={primary}>{education.school}</Name>
-          <Degree $primary={primary}>{education.degree}</Degree>
-          <Date>{education.date}</Date>
-        </Body>
-      </Top>
+          <Year>{education.date}</Year>
+        </TopRow>
+        <Degree>{education.degree}</Degree>
+        <Loc>Mumbai, India</Loc>
+      </Body>
     </Card>
   );
 };

@@ -5,16 +5,14 @@ import tapupLogo from "../images/companies/tapup.png";
 export const Bio = {
   name: "Navneet Chaurasiya",
   headline: "Backend Tech Lead building cloud-native AI systems",
-  eyebrow:
-    "Dubai, UAE • Open to Backend Tech Lead / Senior Backend / AI Backend roles",
+  eyebrow: "Dubai, UAE • Open to Backend Tech Lead roles",
   description:
     "I'm Navneet Chaurasiya, a backend-focused engineer with 6+ years building enterprise platforms in Node.js/NestJS, TypeScript, PostgreSQL, Redis, and Azure/AWS. In Dubai, I build production RAG assistants and automation systems; previously, I helped serve 60,000+ daily banking users and cut service calls by 40%.",
-  proofPoints: [
-    "60,000+ daily users",
-    "40% fewer service calls",
-    "99.9% email delivery reliability",
-    "4 enterprise apps integrated",
-    "Dubai-based",
+  proofStats: [
+    { value: "60,000+", label: "daily users" },
+    { value: "40%", label: "fewer service calls" },
+    { value: "99.9%", label: "email delivery reliability" },
+    { value: "4", label: "enterprise apps integrated" },
   ],
   email: "navneetjustin@gmail.com",
   phone: "+971 502124698",
@@ -22,9 +20,10 @@ export const Bio = {
   location: "Dubai, UAE",
   notice: "30 days' notice",
   visa: "UAE employee visa",
+  relocate: "Open to relocate in UAE",
   github: "https://github.com/Navneetoo7",
-  // Hosted in /public — CRA PUBLIC_URL resolves under /portfolio on GitHub Pages
-  resume: `${process.env.PUBLIC_URL}/Navneet-Chaurasiya-Backend-Tech-Lead-Resume.pdf`,
+  // public/Navneet-Chaurasiya-Backend-Tech-Lead-Resume.pdf (+ alias Navneet_Chaurasiya_Resume.pdf)
+  resume: `${process.env.PUBLIC_URL || ""}/Navneet-Chaurasiya-Backend-Tech-Lead-Resume.pdf`,
   linkedin: "https://www.linkedin.com/in/navneetoo7/",
 };
 
@@ -51,6 +50,7 @@ export const skills = [
         name: "Express.js",
         image:
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+        darkInvert: true,
       },
       {
         name: "Python",
@@ -64,17 +64,18 @@ export const skills = [
       },
       {
         name: "Microservices",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+        image: null,
+        textOnly: true,
       },
       {
         name: "gRPC",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grpc/grpc-original.svg",
+        image: null,
+        textOnly: true,
       },
       {
         name: "Kong API Gateway",
         image: "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/kong.svg",
+        darkInvert: true,
       },
       {
         name: "Bull Queue",
@@ -89,11 +90,17 @@ export const skills = [
       {
         name: "Socket.IO",
         image: "https://socket.io/images/logo.svg",
+        darkInvert: true,
       },
       {
         name: "System Design",
+        image: null,
+        textOnly: true,
+      },
+      {
+        name: "Jest",
         image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg",
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg",
       },
     ],
   },
@@ -108,6 +115,7 @@ export const skills = [
         name: "OpenAI",
         image:
           "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg",
+        darkInvert: true,
       },
       {
         name: "RAG",
@@ -178,16 +186,12 @@ export const skills = [
         name: "CI/CD",
         image:
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+        darkInvert: true,
       },
       {
         name: "Git",
         image:
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-      },
-      {
-        name: "Jest",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg",
       },
     ],
   },
@@ -365,9 +369,8 @@ export const projects = [
       "Employees needed faster IT self-service and accurately filed support tickets.",
     built:
       "Owned a Microsoft Teams RAG assistant over IT knowledge docs, with Motadata ITSM drafting, password-reset flows (per policy), and in-chat ticket tracking.",
-    result:
-      // TODO: Add AskIT usage metrics (users, tickets diverted) when available
-      "Internal enterprise system — architecture details available in interview.",
+    // TODO: Add AskIT usage metrics (users, tickets diverted) when available
+    result: null,
     confidential: true,
     tags: ["LangChain", "RAG", "OpenAI", "Microsoft Teams", "Motadata"],
   },
@@ -380,9 +383,8 @@ export const projects = [
       "HR policy questions and leave workflows created ticket and email load.",
     built:
       "Built an AI HR assistant for policy Q&A, leave applications (annual, sick, and other types), balance checks, and request status tracking.",
-    result:
-      // TODO: Add HR Bot usage metrics when available
-      "Internal enterprise system — architecture details available in interview.",
+    // TODO: Add HR Bot usage metrics when available
+    result: null,
     confidential: true,
     tags: ["LangChain", "OpenAI", "RAG", "Microsoft Teams"],
   },
@@ -396,7 +398,7 @@ export const projects = [
     built:
       "Led delivery of a NestJS microservices hub (gRPC, Kong API Gateway) with a Next.js frontend unifying Adrenalin, SmartRecruiters, Ad hoc Requests, Visa Management, and Asset Issuance.",
     result: "4 enterprise applications integrated into one platform.",
-    confidential: true,
+    confidential: false,
     tags: ["NestJS", "gRPC", "Kong API Gateway", "Next.js", "PostgreSQL"],
   },
   {
@@ -422,7 +424,7 @@ export const projects = [
     built:
       "Engineered a Node.js + Redis + Bull Queue service on Azure with Blob Storage and Communication Services, including retries and fault-tolerant handling.",
     result: "99.9% email delivery reliability.",
-    confidential: true,
+    confidential: false,
     tags: ["Node.js", "Redis", "Bull Queue", "Azure"],
   },
   {
@@ -469,12 +471,11 @@ export const leadership = {
     "Architected event-driven OTT backend services with NestJS, PostgreSQL, and Bull Queue.",
     // TODO: List named services owned (Auth, Manager Core, SR Service, etc.) and ownership boundaries
   ],
-  mentoring: [
+  // Merged mentoring + stakeholders so cards are not one-bullet sparse.
+  collaboration: [
     "Conducted code reviews and maintained high code quality on the Voizzit international team.",
-    // TODO: Add mentoring scope (juniors coached, review cadence) when available
-  ],
-  stakeholders: [
     "Delivered enterprise automation integrating HR, recruitment, finance, and operations workflows across 4 applications.",
+    // TODO: Add mentoring scope (juniors coached, review cadence) when available
     // TODO: Add stakeholder forums / product partners if shareable
   ],
   reliability: [

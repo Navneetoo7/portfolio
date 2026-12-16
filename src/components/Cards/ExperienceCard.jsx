@@ -1,43 +1,84 @@
 import React from "react";
 import styled from "styled-components";
 
-const Description = styled.div`
+const Card = styled.article`
   width: 100%;
+  border-radius: 16px;
+  background: ${({ theme }) => theme.card};
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  font-size: 15px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.text_primary + 99};
-  margin-bottom: 10px;
-  @media only screen and (max-width: 768px) {
-    font-size: 12px;
+  gap: 12px;
+  border: 1px solid ${({ theme }) => theme.border || "rgba(255,255,255,.08)"};
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(139, 92, 246, 0.45);
   }
+`;
+
+const Top = styled.div`
+  display: flex;
+  gap: 14px;
+  align-items: center;
+`;
+
+const Image = styled.img`
+  height: 48px;
+  width: 48px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 12px;
+  padding: 6px;
+  flex-shrink: 0;
+`;
+
+const Body = styled.div`
+  min-width: 0;
+`;
+
+const Role = styled.h3`
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: ${({ theme }) => theme.text_primary};
+  line-height: 1.3;
+`;
+
+const Company = styled.div`
+  font-size: 15px;
+  font-weight: 600;
+  color: #a78bfa;
+  margin-top: 2px;
+`;
+
+const Date = styled.div`
+  font-size: 13px;
+  color: #9b96ad;
+  margin-top: 4px;
 `;
 
 const Summary = styled.p`
-  margin: 0 0 8px 0;
-  line-height: 1.5;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: ${({ theme }) => theme.text_secondary};
-  font-size: 14px;
-  @media only screen and (max-width: 768px) {
-    font-size: 12px;
-  }
 `;
 
 const Scope = styled.p`
-  margin: 0 0 10px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: ${({ theme }) => theme.text_primary};
-  font-weight: 500;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(139, 92, 246, 0.08);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: ${({ theme }) => theme.text_secondary};
 
   span {
-    color: ${({ theme }) => theme.primary};
-    font-weight: 700;
-  }
-
-  @media only screen and (max-width: 768px) {
-    font-size: 12px;
+    color: #a78bfa;
+    font-weight: 600;
   }
 `;
 
@@ -46,170 +87,65 @@ const Points = styled.ul`
   padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 `;
 
 const Point = styled.li`
-  line-height: 1.45;
-  color: ${({ theme }) => theme.text_primary + "cc"};
-  &::marker {
-    color: ${({ theme }) => theme.primary};
-  }
-`;
-
-const Card = styled.article`
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
-  border-radius: 12px;
-  background: ${({ theme }) => theme.card};
-  padding: 16px 18px;
-  justify-content: space-between;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  transition: all 0.3s ease-in-out;
-  border: 1px solid
-    ${({ theme }) =>
-      theme.bg === "#FFFFFF"
-        ? "rgba(133, 76, 230, 0.25)"
-        : "rgba(133, 76, 230, 0.45)"};
-  box-shadow: ${({ theme }) =>
-    theme.bg === "#FFFFFF"
-      ? "0 8px 24px rgba(23, 92, 230, 0.08)"
-      : "0 8px 24px rgba(0, 0, 0, 0.25)"};
-
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: ${({ theme }) =>
-      theme.bg === "#FFFFFF"
-        ? "0 12px 28px rgba(23, 92, 230, 0.14)"
-        : "0 12px 28px rgba(0, 0, 0, 0.35)"};
-  }
-
-  @media only screen and (max-width: 768px) {
-    padding: 12px;
-    gap: 8px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-    &:hover {
-      transform: none;
-    }
-  }
-`;
-
-const Top = styled.div`
-  width: 100%;
-  display: flex;
-  gap: 12px;
-`;
-
-const Image = styled.img`
-  height: 50px;
-  width: 50px;
-  object-fit: contain;
-  background-color: ${({ theme }) =>
-    theme.bg === "#FFFFFF" ? "#f5f5f7" : "#ffffff"};
-  border-radius: 10px;
-  margin-top: 4px;
-  padding: 4px;
-  flex-shrink: 0;
-  @media only screen and (max-width: 768px) {
-    height: 40px;
-    width: 40px;
-  }
-`;
-
-const Body = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-`;
-
-const Role = styled.h3`
-  margin: 0;
-  font-size: 26px;
-  font-weight: 700;
-  color: ${({ theme }) => theme.text_primary};
-  line-height: 1.3;
-  @media only screen and (max-width: 768px) {
-    font-size: 20px;
-  }
-`;
-
-const Company = styled.div`
-  font-size: 16px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.primary};
-  margin-top: 2px;
-  @media only screen and (max-width: 768px) {
-    font-size: 14px;
-  }
-`;
-
-const Date = styled.div`
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: ${({ theme }) => theme.text_secondary};
-  margin-top: 4px;
-  @media only screen and (max-width: 768px) {
-    font-size: 12px;
+
+  &::marker {
+    color: #8b5cf6;
   }
 `;
 
 const Skills = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 4px;
-`;
-
-const SkillsLabel = styled.div`
-  font-size: 13px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_primary};
-`;
-
-const ItemWrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 4px;
+  justify-content: flex-start;
 `;
 
-const Skill = styled.div`
-  font-size: 12px;
-  font-weight: 500;
-  color: ${({ theme }) => theme.text_primary};
-  background: ${({ theme }) =>
-    theme.bg === "#FFFFFF"
-      ? "rgba(133, 76, 230, 0.08)"
-      : "rgba(133, 76, 230, 0.18)"};
-  border: 1px solid
-    ${({ theme }) =>
-      theme.bg === "#FFFFFF"
-        ? "rgba(133, 76, 230, 0.2)"
-        : "rgba(133, 76, 230, 0.35)"};
+const Skill = styled.span`
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12.5px;
   border-radius: 999px;
-  padding: 5px 10px;
-  @media only screen and (max-width: 768px) {
-    font-size: 11px;
-    padding: 4px 8px;
-  }
+  background: ${({ theme }) => theme.chip_bg || "rgba(139, 92, 246, 0.1)"};
+  color: ${({ theme }) => theme.chip_text || "#d6bcfa"};
 `;
+
+const More = styled.span`
+  font-size: 12.5px;
+  color: ${({ theme }) => theme.text_muted || theme.text_secondary};
+  align-self: center;
+`;
+
+const formatDateLine = (experience) => {
+  const date = experience.date || "";
+  const loc =
+    experience.desc?.includes("Dubai")
+      ? "Dubai, UAE"
+      : experience.desc?.includes("Mumbai")
+        ? "Mumbai, India"
+        : "";
+  if (!loc) return date;
+  return `${date.replace(" - ", " – ")} • ${loc}`;
+};
 
 const ExperienceCard = ({ experience }) => {
   const [imgSrc, setImgSrc] = React.useState(experience.img);
   const fallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(
     experience.company || "Company"
   )}&background=854CE6&color=fff&size=128&bold=true`;
-  const points = experience.points || [];
-  // Show up to 4 bullets by default; remaining stay expanded (no Read more hide)
-  const visiblePoints = points.slice(0, 4);
+  const points = (experience.points || []).slice(0, 4);
+  const skills = experience.skills || [];
+  const visibleSkills = skills.slice(0, 6);
+  const extra = skills.length - visibleSkills.length;
 
   return (
     <Card>
@@ -217,42 +153,38 @@ const ExperienceCard = ({ experience }) => {
         <Image
           src={imgSrc || fallback}
           alt={`${experience.company} logo`}
-          width={50}
-          height={50}
+          width={48}
+          height={48}
           loading="lazy"
           onError={() => setImgSrc(fallback)}
         />
         <Body>
           <Role>{experience.role}</Role>
           <Company>{experience.company}</Company>
-          <Date>{experience.date}</Date>
+          <Date>{formatDateLine(experience)}</Date>
         </Body>
       </Top>
-      <Description>
-        {experience.desc && <Summary>{experience.desc}</Summary>}
-        {experience.scope && (
-          <Scope>
-            <span>Scope:</span> {experience.scope}
-          </Scope>
-        )}
-        {visiblePoints.length > 0 && (
-          <Points>
-            {visiblePoints.map((point) => (
-              <Point key={point}>{point}</Point>
-            ))}
-          </Points>
-        )}
-        {experience?.skills && (
-          <Skills>
-            <SkillsLabel>Skills</SkillsLabel>
-            <ItemWrapper>
-              {experience.skills.map((skill) => (
-                <Skill key={skill}>{skill}</Skill>
-              ))}
-            </ItemWrapper>
-          </Skills>
-        )}
-      </Description>
+      {experience.desc && <Summary>{experience.desc}</Summary>}
+      {experience.scope && (
+        <Scope>
+          <span>Scope:</span> {experience.scope}
+        </Scope>
+      )}
+      {points.length > 0 && (
+        <Points>
+          {points.map((point) => (
+            <Point key={point}>{point}</Point>
+          ))}
+        </Points>
+      )}
+      {visibleSkills.length > 0 && (
+        <Skills>
+          {visibleSkills.map((skill) => (
+            <Skill key={skill}>{skill}</Skill>
+          ))}
+          {extra > 0 && <More>+{extra} more</More>}
+        </Skills>
+      )}
     </Card>
   );
 };

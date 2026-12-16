@@ -6,168 +6,132 @@ import ScrollReveal from "../ScrollReveal";
 const Container = styled.section`
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
   align-items: center;
   width: 100%;
-  padding: 24px 0 48px;
+  padding: 64px 20px 48px;
   box-sizing: border-box;
   scroll-margin-top: 72px;
-
-  @media (max-width: 960px) {
-    padding: 12px 0 40px;
-  }
 `;
 
 const Wrapper = styled.div`
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
   width: 100%;
-  max-width: 720px;
-  gap: 16px;
-  padding: 0 24px;
-  box-sizing: border-box;
-  text-align: center;
+  max-width: 640px;
+`;
 
-  @media (max-width: 768px) {
-    padding: 0 16px;
-  }
+const Eyebrow = styled.div`
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a78bfa;
+  margin-bottom: 10px;
 `;
 
 const Title = styled.h2`
   margin: 0;
-  font-size: 36px;
-  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: ${({ theme }) => theme.text_primary};
-  line-height: 1.25;
-
-  @media (max-width: 768px) {
-    font-size: 26px;
-  }
 `;
 
-const Meta = styled.p`
-  margin: 0;
-  font-size: 16px;
-  max-width: 600px;
+const Sub = styled.p`
+  margin: 12px 0 20px;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: ${({ theme }) => theme.text_secondary};
-  line-height: 1.55;
+`;
 
-  @media (max-width: 768px) {
-    font-size: 14px;
-  }
+const Chips = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  justify-content: flex-start;
+`;
+
+const Chip = styled.span`
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12.5px;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.chip_bg || "rgba(139, 92, 246, 0.1)"};
+  color: ${({ theme }) => theme.chip_text || "#d6bcfa"};
 `;
 
 const Links = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 12px;
-  width: 100%;
-  max-width: 480px;
 `;
 
-const LinkRow = styled.a`
+const Row = styled.a`
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 12px;
+  height: 56px;
+  padding: 0 16px;
+  border-radius: 14px;
   text-decoration: none;
   color: ${({ theme }) => theme.text_primary};
-  font-size: 16px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid
-    ${({ theme }) =>
-      theme.bg === "#FFFFFF"
-        ? "rgba(133, 76, 230, 0.25)"
-        : "rgba(133, 76, 230, 0.45)"};
   background: ${({ theme }) => theme.card};
-  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  border: 1px solid ${({ theme }) => theme.border || "rgba(255,255,255,.08)"};
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  transition: border-color 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    transform: translateY(-2px);
-    border-color: ${({ theme }) => theme.primary};
-    color: ${({ theme }) => theme.primary};
+    border-color: rgba(139, 92, 246, 0.45);
+    transform: translateY(-1px);
   }
 
   &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.primary};
+    outline: 2px solid #a78bfa;
     outline-offset: 3px;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 14px;
-    padding: 10px 14px;
   }
 `;
 
-const Row = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  color: ${({ theme }) => theme.text_primary};
-  font-size: 16px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid
-    ${({ theme }) =>
-      theme.bg === "#FFFFFF"
-        ? "rgba(133, 76, 230, 0.25)"
-        : "rgba(133, 76, 230, 0.45)"};
-  background: ${({ theme }) => theme.card};
-
-  @media (max-width: 768px) {
-    font-size: 14px;
-    padding: 10px 14px;
-  }
+const Icon = styled.span`
+  width: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #a78bfa;
 `;
 
 const Label = styled.span`
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_secondary};
-`;
-
-const Value = styled.span`
+  flex: 1;
+  font-size: 15px;
   font-weight: 500;
+  text-align: left;
 `;
 
-const CopyButton = styled.button`
-  border: 1px solid ${({ theme }) => theme.primary};
+const Chevron = styled.span`
+  color: ${({ theme }) => theme.text_muted || theme.text_secondary};
+`;
+
+const InlineCopy = styled.button`
+  margin-left: auto;
+  border: none;
   background: transparent;
-  color: ${({ theme }) => theme.primary};
-  border-radius: 8px;
-  padding: 4px 10px;
+  color: #a78bfa;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-
-  &:hover {
-    background: ${({ theme }) => theme.primary};
-    color: ${({ theme }) => theme.white};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.primary};
-    outline-offset: 2px;
-  }
+  padding: 4px 8px;
 `;
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
 
-  const copyEmail = async () => {
+  const copyEmail = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
     try {
       await navigator.clipboard.writeText(Bio.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setTimeout(() => setCopied(false), 1600);
     } catch {
       setCopied(false);
     }
@@ -177,39 +141,53 @@ const Contact = () => {
     <Container id="contact">
       <Wrapper>
         <ScrollReveal>
-          <Title>Open to Backend Tech Lead roles in Dubai or remote</Title>
-          <Meta>
-            {Bio.location} • {Bio.visa} • {Bio.notice} • Willing to relocate
-            anywhere in UAE
-          </Meta>
+          <Eyebrow>Contact</Eyebrow>
+          <Title>Let's talk</Title>
+          <Sub>
+            Open to Backend Tech Lead roles in Dubai or remote.
+          </Sub>
         </ScrollReveal>
+        <Chips>
+          <Chip>{Bio.location}</Chip>
+          <Chip>{Bio.visa}</Chip>
+          <Chip>{Bio.notice}</Chip>
+          <Chip>{Bio.relocate}</Chip>
+        </Chips>
         <Links>
-          <Row>
-            <Label>Email:</Label>
-            <Value>{Bio.email}</Value>
-            <CopyButton type="button" onClick={copyEmail} aria-label="Copy email">
+          <Row href={`mailto:${Bio.email}`}>
+            <Icon aria-hidden="true">✉</Icon>
+            <Label>{Bio.email}</Label>
+            <InlineCopy type="button" onClick={copyEmail}>
               {copied ? "Copied" : "Copy"}
-            </CopyButton>
+            </InlineCopy>
           </Row>
-          <LinkRow href={`mailto:${Bio.email}`}>
-            <Label>Send email</Label>
-          </LinkRow>
-          <LinkRow
+          <Row
             href={`https://wa.me/${Bio.phoneTel.replace("+", "")}`}
             target="_blank"
             rel="noreferrer"
           >
-            <Label>Phone / WhatsApp:</Label>
-            <Value>{Bio.phone}</Value>
-          </LinkRow>
-          <LinkRow href={Bio.linkedin} target="_blank" rel="noreferrer">
-            <Label>LinkedIn:</Label>
-            <Value>linkedin.com/in/navneetoo7</Value>
-          </LinkRow>
-          <LinkRow href={Bio.github} target="_blank" rel="noreferrer">
-            <Label>GitHub:</Label>
-            <Value>github.com/Navneetoo7</Value>
-          </LinkRow>
+            <Icon aria-hidden="true">☎</Icon>
+            <Label>{Bio.phone}</Label>
+            <Chevron aria-hidden="true">›</Chevron>
+          </Row>
+          <Row href={Bio.linkedin} target="_blank" rel="noreferrer">
+            <Icon aria-hidden="true">in</Icon>
+            <Label>LinkedIn</Label>
+            <Chevron aria-hidden="true">›</Chevron>
+          </Row>
+          <Row href={Bio.github} target="_blank" rel="noreferrer">
+            <Icon aria-hidden="true">⌥</Icon>
+            <Label>GitHub</Label>
+            <Chevron aria-hidden="true">›</Chevron>
+          </Row>
+          <Row
+            href={Bio.resume}
+            download="Navneet-Chaurasiya-Backend-Tech-Lead-Resume.pdf"
+          >
+            <Icon aria-hidden="true">⬇</Icon>
+            <Label>Download Resume (PDF)</Label>
+            <Chevron aria-hidden="true">›</Chevron>
+          </Row>
         </Links>
       </Wrapper>
     </Container>

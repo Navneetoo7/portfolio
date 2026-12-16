@@ -6,158 +6,158 @@ import ScrollReveal from "../ScrollReveal";
 const Container = styled.section`
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
   align-items: center;
   width: 100%;
-  padding: 24px 0 40px;
+  padding: 64px 20px;
   box-sizing: border-box;
   scroll-margin-top: 72px;
-
-  @media (max-width: 960px) {
-    padding: 12px 0 32px;
-  }
 `;
 
 const Wrapper = styled.div`
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
   width: 100%;
-  max-width: 1100px;
-  gap: 12px;
-  padding: 0 24px;
-  box-sizing: border-box;
+  max-width: 1120px;
+`;
 
-  @media (max-width: 768px) {
-    padding: 0 16px;
-  }
+const Eyebrow = styled.div`
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a78bfa;
+  margin-bottom: 10px;
 `;
 
 const Title = styled.h2`
   margin: 0;
-  font-size: 42px;
-  text-align: center;
-  font-weight: 600;
-  margin-top: 20px;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: ${({ theme }) => theme.text_primary};
-  @media (max-width: 768px) {
-    margin-top: 12px;
-    font-size: 32px;
-  }
 `;
 
 const Desc = styled.p`
-  margin: 0 auto;
-  font-size: 18px;
-  text-align: center;
-  max-width: 640px;
-  padding: 0 8px;
-  line-height: 1.5;
+  margin: 12px 0 28px;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: ${({ theme }) => theme.text_secondary};
-  @media (max-width: 768px) {
-    font-size: 16px;
-  }
+  max-width: 60ch;
 `;
 
 const CardContainer = styled.div`
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 25px;
-  margin-top: 30px;
-  box-sizing: border-box;
-
-  @media (max-width: 768px) {
-    gap: 16px;
-  }
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
 `;
 
 const Card = styled.article`
-  width: 100%;
-  max-width: 500px;
   background: ${({ theme }) => theme.card};
   border-radius: 16px;
-  border: 0.1px solid #854ce6;
-  box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
-  padding: 22px 24px;
+  border: 1px solid ${({ theme }) => theme.border || "rgba(255,255,255,.08)"};
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  box-sizing: border-box;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  gap: 4px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 14px 30px rgba(133, 76, 230, 0.2);
+    transform: translateY(-2px);
+    border-color: rgba(139, 92, 246, 0.45);
   }
+`;
 
-  @media (max-width: 768px) {
-    max-width: 100%;
-    padding: 18px 16px;
-  }
+const Header = styled.div`
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+`;
 
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-    &:hover {
-      transform: none;
-    }
-  }
+const IconTile = styled.div`
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(139, 92, 246, 0.15);
+  color: #a78bfa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+`;
+
+const HeaderText = styled.div`
+  min-width: 0;
 `;
 
 const ProjectTitle = styled.h3`
   margin: 0;
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: ${({ theme }) => theme.text_primary};
-  line-height: 1.35;
-
-  @media (max-width: 768px) {
-    font-size: 18px;
-  }
+  line-height: 1.3;
 `;
 
 const Meta = styled.p`
-  margin: 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.primary};
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: ${({ theme }) => theme.text_muted || theme.text_secondary};
 `;
 
-const Block = styled.p`
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
+const Label = styled.div`
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a78bfa;
+`;
+
+const Body = styled.p`
+  margin: 6px 0 0;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: ${({ theme }) => theme.text_secondary};
+`;
 
-  strong {
-    color: ${({ theme }) => theme.text_primary};
-    font-weight: 600;
-  }
+const ResultBox = styled.div`
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  font-size: 15px;
+  font-weight: 600;
+  color: ${({ theme }) => theme.text_primary};
+  line-height: 1.45;
+`;
 
-  @media (max-width: 768px) {
-    font-size: 13px;
-  }
+const Note = styled.p`
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: ${({ theme }) => theme.text_muted || theme.text_secondary};
+  font-style: italic;
 `;
 
 const Tags = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 14px;
+  justify-content: flex-start;
 `;
 
 const Tag = styled.span`
-  font-size: 12px;
-  font-weight: 500;
-  color: ${({ theme }) => theme.primary};
-  background-color: ${({ theme }) => theme.primary + "18"};
-  padding: 4px 10px;
-  border-radius: 8px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12.5px;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.chip_bg || "rgba(139, 92, 246, 0.1)"};
+  color: ${({ theme }) => theme.chip_text || "#d6bcfa"};
 `;
 
 const Projects = () => {
@@ -165,37 +165,44 @@ const Projects = () => {
     <Container id="projects">
       <Wrapper>
         <ScrollReveal>
+          <Eyebrow>Selected work</Eyebrow>
           <Title>Projects</Title>
           <Desc>
-            Selected backend and AI systems — problem, ownership, stack, and
-            measured results only where available.
+            Backend and AI systems I have built and owned in production.
           </Desc>
         </ScrollReveal>
         <CardContainer>
           {projects.map((project) => (
             <Card key={project.id}>
-              <ProjectTitle>{project.title}</ProjectTitle>
-              <Meta>
-                {project.role}
-                {project.year ? ` • ${project.year}` : ""}
-              </Meta>
-              <Block>
-                <strong>Problem:</strong> {project.problem}
-              </Block>
-              <Block>
-                <strong>Built / owned:</strong> {project.built}
-              </Block>
-              <Block>
-                <strong>Result:</strong> {project.result}
-              </Block>
-              {project.confidential && (
-                <Block>
+              <Header>
+                <IconTile aria-hidden="true">
+                  {project.title.charAt(0)}
+                </IconTile>
+                <HeaderText>
+                  <ProjectTitle>{project.title}</ProjectTitle>
+                  <Meta>
+                    {project.role}
+                    {project.year ? ` • ${project.year}` : ""}
+                  </Meta>
+                </HeaderText>
+              </Header>
+              <Label>Problem</Label>
+              <Body>{project.problem}</Body>
+              <Label>Built / owned</Label>
+              <Body>{project.built}</Body>
+              {project.result ? (
+                <>
+                  <Label>Result</Label>
+                  <ResultBox>{project.result}</ResultBox>
+                </>
+              ) : project.confidential ? (
+                <Note>
                   Internal enterprise system — architecture details available in
                   interview.
-                </Block>
-              )}
+                </Note>
+              ) : null}
               <Tags>
-                {project.tags.map((tag) => (
+                {project.tags.slice(0, 5).map((tag) => (
                   <Tag key={tag}>{tag}</Tag>
                 ))}
               </Tags>

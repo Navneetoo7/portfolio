@@ -6,87 +6,89 @@ import ScrollReveal from "../ScrollReveal";
 const Container = styled.section`
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
   align-items: center;
   width: 100%;
-  padding: 24px 0 40px;
+  padding: 64px 20px;
   box-sizing: border-box;
   scroll-margin-top: 72px;
-
-  @media (max-width: 960px) {
-    padding: 12px 0 32px;
-  }
 `;
 
 const Wrapper = styled.div`
   width: 100%;
-  max-width: 1100px;
-  padding: 0 24px;
-  box-sizing: border-box;
+  max-width: 1120px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+`;
 
-  @media (max-width: 768px) {
-    padding: 0 16px;
-  }
+const Eyebrow = styled.div`
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a78bfa;
+  margin-bottom: 10px;
 `;
 
 const Title = styled.h2`
   margin: 0;
-  font-size: 42px;
-  text-align: center;
-  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: ${({ theme }) => theme.text_primary};
-
-  @media (max-width: 768px) {
-    font-size: 32px;
-  }
+  text-align: left;
 `;
 
 const Desc = styled.p`
-  margin: 0 auto;
-  font-size: 18px;
-  text-align: center;
-  max-width: 640px;
+  margin: 12px 0 28px;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: ${({ theme }) => theme.text_secondary};
-  line-height: 1.5;
-
-  @media (max-width: 768px) {
-    font-size: 16px;
-  }
+  max-width: 60ch;
 `;
 
-const Grid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 8px;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 `;
 
 const Card = styled.article`
   background: ${({ theme }) => theme.card};
-  border: 1px solid
-    ${({ theme }) =>
-      theme.bg === "#FFFFFF"
-        ? "rgba(133, 76, 230, 0.25)"
-        : "rgba(133, 76, 230, 0.45)"};
+  border: 1px solid ${({ theme }) => theme.border || "rgba(255,255,255,.08)"};
   border-radius: 16px;
-  padding: 20px 22px;
-  box-sizing: border-box;
+  padding: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(139, 92, 246, 0.45);
+  }
 `;
 
 const CardTitle = styled.h3`
-  margin: 0 0 12px;
-  font-size: 18px;
-  font-weight: 600;
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
   color: ${({ theme }) => theme.text_primary};
+  display: flex;
+  align-items: center;
+  gap: 10px;
+`;
+
+const Icon = styled.span`
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: rgba(139, 92, 246, 0.2);
+  color: #a78bfa;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
 `;
 
 const List = styled.ul`
@@ -98,20 +100,25 @@ const List = styled.ul`
 `;
 
 const Item = styled.li`
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 14.5px;
+  line-height: 1.65;
   color: ${({ theme }) => theme.text_secondary};
 
   &::marker {
-    color: ${({ theme }) => theme.primary};
+    color: #8b5cf6;
   }
 `;
 
+// Mentoring + stakeholders merged so no one-bullet sparse cards remain.
+// TODO: split again once mentoring headcount / stakeholder forums are filled in.
 const sections = [
-  { key: "architecture", title: "Architecture ownership" },
-  { key: "mentoring", title: "Mentoring & code reviews" },
-  { key: "stakeholders", title: "Stakeholder collaboration" },
-  { key: "reliability", title: "Reliability & incidents" },
+  { key: "architecture", title: "Architecture ownership", mark: "A" },
+  {
+    key: "collaboration",
+    title: "Mentoring & stakeholder collaboration",
+    mark: "M",
+  },
+  { key: "reliability", title: "Reliability & incidents", mark: "R" },
 ];
 
 const Leadership = () => {
@@ -119,16 +126,19 @@ const Leadership = () => {
     <Container id="leadership">
       <Wrapper>
         <ScrollReveal>
+          <Eyebrow>Ownership</Eyebrow>
           <Title>Leadership & Architecture</Title>
           <Desc>
-            Backend ownership across microservices, reviews, and reliability —
-            filled only from verified work. Gaps are marked for interview follow-up.
+            Architecture, reviews and reliability across enterprise platforms.
           </Desc>
         </ScrollReveal>
-        <Grid>
+        <Stack>
           {sections.map((section) => (
             <Card key={section.key}>
-              <CardTitle>{section.title}</CardTitle>
+              <CardTitle>
+                <Icon aria-hidden="true">{section.mark}</Icon>
+                {section.title}
+              </CardTitle>
               <List>
                 {(leadership[section.key] || []).map((point) => (
                   <Item key={point}>{point}</Item>
@@ -136,7 +146,7 @@ const Leadership = () => {
               </List>
             </Card>
           ))}
-        </Grid>
+        </Stack>
       </Wrapper>
     </Container>
   );

@@ -1,189 +1,123 @@
 import React from "react";
-import styled, { keyframes } from "styled-components";
+import styled from "styled-components";
 import { alsoWorkedWith, skills } from "../../data/constants";
 import ScrollReveal from "../ScrollReveal";
+import { useTheme } from "styled-components";
 
 const Container = styled.section`
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
   align-items: center;
   width: 100%;
-  padding: 16px 0 24px;
+  padding: 64px 20px;
   box-sizing: border-box;
   scroll-margin-top: 72px;
 `;
 
 const Wrapper = styled.div`
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
   width: 100%;
-  max-width: 1100px;
-  gap: 12px;
-  padding: 0 24px;
-  box-sizing: border-box;
-
-  @media (max-width: 768px) {
-    padding: 0 20px;
-  }
+  max-width: 1120px;
 `;
 
-export const Title = styled.h2`
+const Eyebrow = styled.div`
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a78bfa;
+  margin-bottom: 10px;
+`;
+
+const Title = styled.h2`
   margin: 0;
-  font-size: 42px;
-  text-align: center;
-  font-weight: 600;
-  margin-top: 20px;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: ${({ theme }) => theme.text_primary};
-  @media (max-width: 768px) {
-    margin-top: 12px;
-    font-size: 32px;
-  }
 `;
 
-export const Desc = styled.p`
-  margin: 0 auto;
-  font-size: 18px;
-  text-align: center;
-  max-width: 640px;
-  padding: 0 8px;
-  line-height: 1.5;
+const Desc = styled.p`
+  margin: 12px 0 28px;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: ${({ theme }) => theme.text_secondary};
-  @media (max-width: 768px) {
-    font-size: 16px;
-  }
+  max-width: 60ch;
 `;
 
 const SkillsContainer = styled.div`
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 30px;
-  gap: 25px;
-  justify-content: center;
-  box-sizing: border-box;
-
-  @media (max-width: 768px) {
-    gap: 16px;
-  }
-`;
-
-const popIn = keyframes`
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
 `;
 
 const Skill = styled.div`
-  width: 100%;
-  max-width: 500px;
   background: ${({ theme }) => theme.card};
-  border: 0.1px solid #854ce6;
-  box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
+  border: 1px solid ${({ theme }) => theme.border || "rgba(255,255,255,.08)"};
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
   border-radius: 16px;
-  padding: 18px 36px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  box-sizing: border-box;
+  padding: 20px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 14px 30px rgba(133, 76, 230, 0.2);
-  }
-
-  @media (max-width: 768px) {
-    max-width: 100%;
-    padding: 16px 20px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-    &:hover {
-      transform: none;
-    }
+    transform: translateY(-2px);
+    border-color: rgba(139, 92, 246, 0.45);
   }
 `;
 
 const SkillTitle = styled.h3`
-  margin: 0 0 20px;
-  font-size: 22px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_secondary};
-  text-align: center;
-
-  @media (max-width: 768px) {
-    font-size: 18px;
-    margin-bottom: 14px;
-  }
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: ${({ theme }) => theme.text_primary};
+  text-align: left;
 `;
 
 const SkillList = styled.div`
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: 8px;
 `;
 
 const SkillItem = styled.div`
-  font-size: 16px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.text_primary + 80};
-  border: 1px solid ${({ theme }) => theme.text_primary + 80};
-  border-radius: 12px;
-  padding: 12px 16px;
-  display: flex;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  color: ${({ theme }) =>
+    theme.bg === "#F7F7FB" ? theme.text_primary : "#ede9fe"};
+  border: 1px solid ${({ theme }) => theme.border || "rgba(255,255,255,.08)"};
+  border-radius: 999px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: ${({ theme }) =>
+    theme.bg === "#F7F7FB" ? "rgba(109,40,217,.04)" : "rgba(255,255,255,.03)"};
+`;
+
+const IconTile = styled.span`
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  animation: ${popIn} 0.45s ease both;
-  animation-delay: ${({ delay }) => `${delay}ms`};
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-
-  &:hover {
-    transform: translateY(-3px) scale(1.04);
-    border-color: ${({ theme }) => theme.primary};
-    background: ${({ theme }) =>
-      theme.bg === "#FFFFFF"
-        ? "rgba(133, 76, 230, 0.06)"
-        : "rgba(133, 76, 230, 0.12)"};
-  }
-
-  @media (max-width: 768px) {
-    font-size: 14px;
-    padding: 8px 12px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
 `;
 
 const SkillImage = styled.img`
-  width: 24px;
-  height: 24px;
-  transition: transform 0.25s ease;
-
-  ${SkillItem}:hover & {
-    transform: rotate(-8deg) scale(1.12);
-  }
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  filter: ${({ $invert }) => ($invert ? "invert(1)" : "none")};
 `;
 
 const Also = styled.p`
-  margin: 8px 0 0;
-  text-align: center;
+  margin: 20px 0 0;
   font-size: 14px;
   color: ${({ theme }) => theme.text_secondary};
-  max-width: 720px;
   line-height: 1.5;
 
   strong {
@@ -192,10 +126,14 @@ const Also = styled.p`
 `;
 
 const Skills = () => {
+  const theme = useTheme();
+  const isDark = theme.bg !== "#F7F7FB" && theme.bg !== "#FFFFFF";
+
   return (
     <Container id="skills">
       <Wrapper>
         <ScrollReveal>
+          <Eyebrow>Stack</Eyebrow>
           <Title>Skills</Title>
           <Desc>
             Backend-first stack across NestJS, cloud, data, and production RAG —
@@ -207,15 +145,20 @@ const Skills = () => {
             <Skill key={skill.title}>
               <SkillTitle>{skill.title}</SkillTitle>
               <SkillList>
-                {skill.skills.map((item, itemIndex) => (
-                  <SkillItem key={item.name} delay={itemIndex * 40}>
-                    <SkillImage
-                      src={item.image}
-                      alt=""
-                      width={24}
-                      height={24}
-                      loading="lazy"
-                    />
+                {skill.skills.map((item) => (
+                  <SkillItem key={item.name}>
+                    {!item.textOnly && item.image ? (
+                      <IconTile>
+                        <SkillImage
+                          src={item.image}
+                          alt=""
+                          width={16}
+                          height={16}
+                          loading="lazy"
+                          $invert={Boolean(item.darkInvert && isDark)}
+                        />
+                      </IconTile>
+                    ) : null}
                     {item.name}
                   </SkillItem>
                 ))}
