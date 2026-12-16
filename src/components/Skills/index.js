@@ -136,8 +136,9 @@ const Skills = () => {
           <Eyebrow>Stack</Eyebrow>
           <Title>Skills</Title>
           <Desc>
-            Backend-first stack across NestJS, cloud, data, and production RAG —
-            refined through 6+ years of shipping enterprise software.
+            Full stack across React/Next.js and NestJS/Node.js, plus cloud,
+            data, and production RAG — refined through 6+ years of shipping
+            enterprise software.
           </Desc>
         </ScrollReveal>
         <SkillsContainer>

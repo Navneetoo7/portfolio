@@ -39,7 +39,7 @@ const HeroSection = () => {
                 </HeroBg>
                 <Img
                   src={ChangedOne}
-                  alt={`${Bio.name} — Backend Tech Lead`}
+                  alt={`${Bio.name} — Full Stack Developer (Backend Specialist)`}
                   width={120}
                   height={120}
                   loading="eager"

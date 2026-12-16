@@ -144,7 +144,8 @@ const Contact = () => {
           <Eyebrow>Contact</Eyebrow>
           <Title>Let's talk</Title>
           <Sub>
-            Open to Backend Tech Lead roles in Dubai or remote.
+            Open to Full Stack Developer / Backend Tech Lead roles in Dubai or
+            remote.
           </Sub>
         </ScrollReveal>
         <Chips>

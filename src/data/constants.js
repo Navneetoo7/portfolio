@@ -4,10 +4,10 @@ import tapupLogo from "../images/companies/tapup.png";
 
 export const Bio = {
   name: "Navneet Chaurasiya",
-  headline: "Backend Tech Lead building cloud-native AI systems",
-  eyebrow: "Dubai, UAE • Open to Backend Tech Lead roles",
+  headline: "AI Full Stack Developer, specialised in backend & AI systems",
+  eyebrow: "Dubai, UAE • Open to Full Stack / Backend Lead roles",
   description:
-    "I'm Navneet Chaurasiya, a backend-focused engineer with 6+ years building enterprise platforms in Node.js/NestJS, TypeScript, PostgreSQL, Redis, and Azure/AWS. In Dubai, I build production RAG assistants and automation systems; previously, I helped serve 60,000+ daily banking users and cut service calls by 40%.",
+    "I'm Navneet Chaurasiya, a Full Stack Developer in Dubai with 6+ years building enterprise web platforms end to end — React/Next.js on the front, NestJS/Node.js, PostgreSQL and Redis at the core, and production AI/RAG assistants on top. My systems have served 60,000+ daily users and cut service calls by 40%.",
   proofStats: [
     { value: "60,000+", label: "daily users" },
     { value: "40%", label: "fewer service calls" },
@@ -105,6 +105,45 @@ export const skills = [
     ],
   },
   {
+    title: "Frontend / Mobile",
+    skills: [
+      {
+        name: "TypeScript",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+      },
+      {
+        name: "React",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      },
+      {
+        name: "Next.js",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+      },
+      {
+        name: "Angular",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg",
+      },
+      {
+        name: "React Native",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      },
+      {
+        name: "Redux",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
+      },
+      {
+        name: "Tailwind CSS",
+        image: "https://icon.icepanel.io/Technology/svg/Tailwind-CSS.svg",
+      },
+    ],
+  },
+  {
     title: "AI & Automation",
     skills: [
       {
@@ -192,40 +231,6 @@ export const skills = [
         name: "Git",
         image:
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-      },
-    ],
-  },
-  {
-    title: "Frontend / Mobile",
-    skills: [
-      {
-        name: "React",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-      },
-      {
-        name: "Next.js",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-      },
-      {
-        name: "Angular",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg",
-      },
-      {
-        name: "React Native",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-      },
-      {
-        name: "Redux",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
-      },
-      {
-        name: "Tailwind CSS",
-        image: "https://icon.icepanel.io/Technology/svg/Tailwind-CSS.svg",
       },
     ],
   },
