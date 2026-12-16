@@ -101,6 +101,8 @@ export const AvatarWrap = styled.div`
   align-items: center;
   justify-content: center;
   width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
 
   &.mobile-photo {
     display: none;
@@ -213,6 +215,8 @@ export const Img = styled.img`
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   object-fit: cover;
+  /* Shift down so hair/crown stay inside the circle crop */
+  object-position: center 18%;
   border: 3px solid ${({ theme }) => theme.primary};
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
@@ -225,6 +229,7 @@ export const Img = styled.img`
   @media (max-width: 960px) {
     width: 130px;
     height: 130px;
+    object-position: center 16%;
   }
 `;
 

@@ -37,34 +37,50 @@ const Wrapper = styled.div`
   }
 `;
 
-const Title = styled.div`
+const Header = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+`;
+
+const Title = styled.h2`
+  margin: 0;
   font-size: 42px;
   font-weight: 600;
   color: ${({ theme }) => theme.text_primary};
-  line-height: 1.25;
+  line-height: 1.2;
+  text-align: center;
+  width: 100%;
 
   @media (max-width: 768px) {
-    font-size: 28px;
+    font-size: 32px;
   }
 `;
 
-const Desc = styled.div`
-  font-size: 18px;
-  max-width: 600px;
+const Desc = styled.p`
+  margin: 0 auto;
+  font-size: 17px;
+  max-width: 34ch;
   color: ${({ theme }) => theme.text_secondary};
   line-height: 1.55;
+  text-align: center;
 
   @media (max-width: 768px) {
-    font-size: 16px;
+    font-size: 15px;
+    max-width: 32ch;
   }
 `;
 
 const Meta = styled.p`
-  margin: 0;
+  margin: 0 auto;
   font-size: 14px;
   line-height: 1.6;
   color: ${({ theme }) => theme.text_secondary};
-  max-width: 520px;
+  max-width: 36ch;
+  text-align: center;
 `;
 
 const Links = styled.div`
@@ -145,14 +161,15 @@ const Contact = () => {
     <Container id="contact">
       <Wrapper>
         <ScrollReveal>
-          <Title>Contact</Title>
-          <Desc>
-            Open to Full Stack Developer / Backend Tech Lead roles in Dubai or
-            remote.
-          </Desc>
-          <Meta>
-            {Bio.location} • {Bio.visa} • {Bio.notice} • {Bio.relocate}
-          </Meta>
+          <Header>
+            <Title>Contact</Title>
+            <Desc>
+              Open to Full Stack / Backend Lead roles in Dubai or remote.
+            </Desc>
+            <Meta>
+              {Bio.location} • {Bio.visa} • {Bio.notice} • {Bio.relocate}
+            </Meta>
+          </Header>
         </ScrollReveal>
         <Links>
           <LinkRow href={`mailto:${Bio.email}`}>

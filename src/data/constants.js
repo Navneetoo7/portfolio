@@ -132,6 +132,11 @@ export const skills = [
         image:
           "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/microsoftteams.svg",
       },
+      {
+        name: "Playwright",
+        image:
+          "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/playwright.svg",
+      },
     ],
   },
   {
