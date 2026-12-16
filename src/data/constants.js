@@ -22,10 +22,8 @@ export const Bio = {
   visa: "UAE employee visa",
   relocate: "Willing to relocate anywhere in UAE",
   github: "https://github.com/Navneetoo7",
-  // Primary download: hosted PDF in public/
-  resume: `${process.env.PUBLIC_URL || ""}/Navneet-Chaurasiya-Resume.pdf`,
-  // Cloud copy (latest Drive share — not used for site download buttons)
-  resumeDrive:
+  // Google Drive (Anyone with the link) — update the file in Drive; link stays the same
+  resume:
     "https://drive.google.com/file/d/1uBixvrSpfaldrK3EvIyNtlkHXB6iVjfm/view?usp=sharing",
   linkedin: "https://www.linkedin.com/in/navneetoo7/",
 };

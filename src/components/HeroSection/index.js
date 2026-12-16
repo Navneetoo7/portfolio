@@ -49,7 +49,8 @@ const HeroSection = () => {
             <CtaRow>
               <ResumeButton
                 href={Bio.resume}
-                download="Navneet-Chaurasiya-Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
               >
                 Download Resume (PDF)
               </ResumeButton>
