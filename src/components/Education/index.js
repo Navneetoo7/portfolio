@@ -127,10 +127,7 @@ const index = () => {
         <ScrollReveal>
           <Header>
             <Title>Education</Title>
-            <Desc>
-              My education has been a journey of self-discovery and growth. My
-              educational details are as follows.
-            </Desc>
+            <Desc>Academic background.</Desc>
           </Header>
         </ScrollReveal>
         <List>

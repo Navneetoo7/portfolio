@@ -49,7 +49,7 @@ const HeroSection = () => {
             <CtaRow>
               <ResumeButton
                 href={Bio.resume}
-                download="Navneet-Chaurasiya-Backend-Tech-Lead-Resume.pdf"
+                download="Navneet-Chaurasiya-Resume.pdf"
               >
                 Download Resume (PDF)
               </ResumeButton>

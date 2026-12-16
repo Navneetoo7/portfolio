@@ -15,15 +15,15 @@ export const Bio = {
     { value: "4", label: "enterprise apps integrated" },
   ],
   email: "navneetjustin@gmail.com",
-  phone: "+971 502124698",
+  phone: "+971 50 212 4698",
   phoneTel: "+971502124698",
   location: "Dubai, UAE",
   notice: "30 days' notice",
   visa: "UAE employee visa",
   relocate: "Willing to relocate anywhere in UAE",
   github: "https://github.com/Navneetoo7",
-  // public/Navneet-Chaurasiya-Backend-Tech-Lead-Resume.pdf (+ alias Navneet_Chaurasiya_Resume.pdf)
-  resume: `${process.env.PUBLIC_URL || ""}/Navneet-Chaurasiya-Backend-Tech-Lead-Resume.pdf`,
+  // public/Navneet-Chaurasiya-Resume.pdf
+  resume: `${process.env.PUBLIC_URL || ""}/Navneet-Chaurasiya-Resume.pdf`,
   linkedin: "https://www.linkedin.com/in/navneetoo7/",
 };
 
@@ -131,11 +131,6 @@ export const skills = [
         name: "Microsoft Teams Bots",
         image:
           "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/microsoftteams.svg",
-      },
-      {
-        name: "Playwright",
-        image:
-          "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/playwright.svg",
       },
     ],
   },
@@ -248,14 +243,14 @@ export const experiences = [
     role: "Full Stack Developer",
     company: "Ghobash Group",
     date: "June 2025 - Present",
-    desc: "Enterprise automation, AI chatbots, FinTech, and system integration — Dubai, UAE.",
+    desc: "Enterprise automation, AI chatbots, ERP and system integration — Dubai, UAE.",
     // TODO: Confirm team size / services owned at Ghobash for Scope line
     scope:
       "Production RAG assistants, enterprise automation hub, and Azure-backed reliability systems.",
     points: [
-      "Owned AskIT, a production RAG IT support assistant on Microsoft Teams that answers from IT knowledge docs and guides self-service troubleshooting.",
+      "Owned AskIT, a production RAG IT support assistant on Microsoft Teams, built with LangChain over a vector database of IT knowledge docs, that answers questions and guides self-service troubleshooting.",
       "Designed Motadata ITSM ticket drafting from AskIT with correct catalog, category, and sub-category when self-help is not enough.",
-      "Led delivery of an enterprise management hub unifying Adrenalin HR, SmartRecruiters, Ad hoc Requests, Visa Management, and Asset Issuance — 4 enterprise applications integrated.",
+      "Led delivery of an enterprise management hub integrating 4 enterprise applications (Adrenalin HR, SmartRecruiters, Oracle ERP, and Salesforce) with in-house Visa Management, Asset Issuance, and Ad hoc Request modules — one portal for HR, recruitment, bill and invoice retrieval, and CRM workflows.",
       "Designed NestJS microservices with gRPC and Kong API Gateway plus a Next.js frontend for cross-department workflows.",
       "Engineered an automated email service with Node.js, Redis, Bull Queue, and Azure — achieving 99.9% delivery reliability.",
       "Built an AI-powered HR Bot for policy Q&A, leave applications, balances, and request tracking.",
@@ -328,7 +323,7 @@ export const experiences = [
     scope: "ATM operations platforms serving 60,000+ daily users across multiple banks.",
     points: [
       "Owned ATM operations management applications serving 60,000+ daily users across multiple banks.",
-      "Delivered workflow improvements that reduced service calls by 40%.",
+      "Reduced support calls by 40% by building a one-click self-service ATM reset feature that let custodians reset ATMs on their own, without contacting the support team.",
       "Led development of a security-focused Angular web app for ATM monitoring, maintenance scheduling, and access control.",
       "Integrated React Native bridging for Securam ATM lock open/close in the U.S.",
     ],
@@ -375,7 +370,7 @@ export const projects = [
     problem:
       "Employees needed faster IT self-service and accurately filed support tickets.",
     built:
-      "Owned a Microsoft Teams RAG assistant over IT knowledge docs, with Motadata ITSM drafting, password-reset flows (per policy), and in-chat ticket tracking.",
+      "Owned a Microsoft Teams RAG assistant built with LangChain over a vector database of IT knowledge docs, with Motadata ITSM drafting, password-reset flows (per policy), and in-chat ticket tracking.",
     // TODO: Add AskIT usage metrics (users, tickets diverted) when available
     result: null,
     confidential: true,
@@ -403,8 +398,9 @@ export const projects = [
     problem:
       "HR, recruitment, finance, and operations workflows were fragmented across tools.",
     built:
-      "Led delivery of a NestJS microservices hub (gRPC, Kong API Gateway) with a Next.js frontend unifying Adrenalin, SmartRecruiters, Ad hoc Requests, Visa Management, and Asset Issuance.",
-    result: "4 enterprise applications integrated into one platform.",
+      "Led delivery of a NestJS microservices hub (gRPC, Kong API Gateway) with a Next.js frontend integrating Adrenalin HR, SmartRecruiters, Oracle ERP, and Salesforce with in-house Visa Management, Asset Issuance, and Ad hoc Request modules.",
+    result:
+      "4 enterprise applications and 3 in-house modules unified into one platform.",
     confidential: false,
     tags: ["NestJS", "gRPC", "Kong API Gateway", "Next.js", "PostgreSQL"],
   },
@@ -416,7 +412,7 @@ export const projects = [
     problem:
       "Banks needed reliable day-to-day ATM operations tooling at high scale.",
     built:
-      "Developed mobile and web ATM operations apps, including a security-focused Angular console and React Native Securam lock bridging.",
+      "Developed mobile and web ATM operations apps, including a one-click self-service ATM reset for custodians, a security-focused Angular console, and React Native Securam lock bridging.",
     result: "60,000+ daily users; 40% fewer service calls.",
     confidential: false,
     tags: ["TypeScript", "React Native", "Angular", "Redux", "Node.js"],
@@ -466,6 +462,16 @@ export const education = [
     school: "MSBTE — Vidyalankar Polytechnic",
     date: "2017",
     degree: "Diploma in Computer Engineering",
+    primary: false,
+  },
+  {
+    id: 2,
+    img: "https://www.google.com/s2/favicons?domain=irjet.net&sz=128",
+    school:
+      "Android Controlled Surveillance Robot with Obstacle Detection Using Arduino",
+    date: "April 2020",
+    degree:
+      "International Research Journal of Engineering and Technology (IRJET), Vol. 07, Issue 04",
     primary: false,
   },
 ];

@@ -197,7 +197,7 @@ const Contact = () => {
           </LinkRow>
           <LinkRow
             href={Bio.resume}
-            download="Navneet-Chaurasiya-Backend-Tech-Lead-Resume.pdf"
+            download="Navneet-Chaurasiya-Resume.pdf"
           >
             <Label>Resume:</Label>
             <Value>Download PDF</Value>
