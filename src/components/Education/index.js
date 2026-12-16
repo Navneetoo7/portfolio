@@ -4,67 +4,142 @@ import { education } from "../../data/constants";
 import EducationCard from "../Cards/EducationCard";
 import ScrollReveal from "../ScrollReveal";
 
-const Container = styled.section`
+const Container = styled.div`
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
   align-items: center;
-  width: 100%;
-  padding: 64px 20px;
-  box-sizing: border-box;
-  scroll-margin-top: 72px;
+  padding: 0 0 60px;
 `;
 
 const Wrapper = styled.div`
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
   width: 100%;
   max-width: 900px;
+  padding: 24px 20px 0;
+  gap: 12px;
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    padding: 16px 14px 0;
+  }
 `;
 
-const Eyebrow = styled.div`
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #a78bfa;
-  margin-bottom: 10px;
+const Header = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: 16px;
 `;
 
-const Title = styled.h2`
-  margin: 0;
-  font-size: 28px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+const Title = styled.div`
+  font-size: 42px;
+  text-align: center;
+  font-weight: 600;
   color: ${({ theme }) => theme.text_primary};
+  @media (max-width: 768px) {
+    font-size: 32px;
+  }
 `;
 
-const Desc = styled.p`
-  margin: 12px 0 28px;
-  font-size: 15.5px;
-  line-height: 1.65;
+const Desc = styled.div`
+  font-size: 18px;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
   color: ${({ theme }) => theme.text_secondary};
-  max-width: 60ch;
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
 `;
 
 const List = styled.div`
+  position: relative;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: stretch;
+  gap: 24px;
+  padding-left: 28px;
+  padding-right: 4px;
+  box-sizing: border-box;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: ${({ theme }) => theme.primary};
+    opacity: 0.55;
+  }
+
+  @media (max-width: 768px) {
+    padding-left: 20px;
+    padding-right: 0;
+    gap: 18px;
+  }
 `;
 
-const Education = () => {
+const Item = styled.div`
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: stretch;
+  box-sizing: border-box;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 28px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: ${({ theme }) => theme.bg};
+    border: 2px solid ${({ theme }) => theme.primary};
+    z-index: 1;
+
+    @media (max-width: 768px) {
+      left: -20px;
+      top: 24px;
+      width: 10px;
+      height: 10px;
+    }
+  }
+`;
+
+const index = () => {
   return (
     <Container id="education">
       <Wrapper>
         <ScrollReveal>
-          <Eyebrow>Background</Eyebrow>
-          <Title>Education</Title>
-          <Desc>Computer Engineering foundation from Mumbai University.</Desc>
+          <Header>
+            <Title>Education</Title>
+            <Desc>
+              My education has been a journey of self-discovery and growth. My
+              educational details are as follows.
+            </Desc>
+          </Header>
         </ScrollReveal>
         <List>
           {education.map((edu, index) => (
-            <ScrollReveal key={edu.id} delay={index * 60} direction="up" fullWidth>
-              <EducationCard education={edu} />
-            </ScrollReveal>
+            <Item key={edu.id}>
+              <ScrollReveal delay={index * 100} direction="up" fullWidth>
+                <EducationCard education={edu} />
+              </ScrollReveal>
+            </Item>
           ))}
         </List>
       </Wrapper>
@@ -72,4 +147,4 @@ const Education = () => {
   );
 };
 
-export default Education;
+export default index;

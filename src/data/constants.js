@@ -20,7 +20,7 @@ export const Bio = {
   location: "Dubai, UAE",
   notice: "30 days' notice",
   visa: "UAE employee visa",
-  relocate: "Open to relocate in UAE",
+  relocate: "Willing to relocate anywhere in UAE",
   github: "https://github.com/Navneetoo7",
   // public/Navneet-Chaurasiya-Backend-Tech-Lead-Resume.pdf (+ alias Navneet_Chaurasiya_Resume.pdf)
   resume: `${process.env.PUBLIC_URL || ""}/Navneet-Chaurasiya-Backend-Tech-Lead-Resume.pdf`,
@@ -101,45 +101,6 @@ export const skills = [
         name: "Jest",
         image:
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg",
-      },
-    ],
-  },
-  {
-    title: "Frontend / Mobile",
-    skills: [
-      {
-        name: "TypeScript",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-      },
-      {
-        name: "React",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-      },
-      {
-        name: "Next.js",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-      },
-      {
-        name: "Angular",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg",
-      },
-      {
-        name: "React Native",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-      },
-      {
-        name: "Redux",
-        image:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
-      },
-      {
-        name: "Tailwind CSS",
-        image: "https://icon.icepanel.io/Technology/svg/Tailwind-CSS.svg",
       },
     ],
   },
@@ -234,10 +195,46 @@ export const skills = [
       },
     ],
   },
+  {
+    title: "Frontend / Mobile",
+    skills: [
+      {
+        name: "TypeScript",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+      },
+      {
+        name: "React",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      },
+      {
+        name: "Next.js",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+      },
+      {
+        name: "Angular",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg",
+      },
+      {
+        name: "React Native",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      },
+      {
+        name: "Redux",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
+      },
+      {
+        name: "Tailwind CSS",
+        image: "https://icon.icepanel.io/Technology/svg/Tailwind-CSS.svg",
+      },
+    ],
+  },
 ];
-
-// Weakly evidenced on this page — listed separately, not as primary chips
-export const alsoWorkedWith = ["Go", "Kafka", "GraphQL"];
 
 export const experiences = [
   {
@@ -455,7 +452,6 @@ export const education = [
     img: "https://image-static.collegedunia.com/public/college_data/images/logos/1709543727PHCETLogo21.png?h=71.17&w=71.17&mode=stretch",
     school: "Mumbai University — MES Pillai HOC College of Engineering",
     date: "2020",
-    desc: "Bachelor of Engineering in Computer Engineering — software development and systems design foundation.",
     degree: "B.E. in Computer Engineering",
     primary: true,
   },
@@ -464,28 +460,7 @@ export const education = [
     img: "https://www.vidyavision.com/CollegeUploads/Logos/2017-20-11-15-03-27_VIT.png",
     school: "MSBTE — Vidyalankar Polytechnic",
     date: "2017",
-    desc: "Diploma in Computer Engineering — programming and computer systems foundation.",
     degree: "Diploma in Computer Engineering",
     primary: false,
   },
 ];
-
-export const leadership = {
-  architecture: [
-    "Designed NestJS microservices with gRPC and Kong API Gateway for the enterprise automation hub.",
-    "Architected event-driven OTT backend services with NestJS, PostgreSQL, and Bull Queue.",
-    // TODO: List named services owned (Auth, Manager Core, SR Service, etc.) and ownership boundaries
-  ],
-  // Merged mentoring + stakeholders so cards are not one-bullet sparse.
-  collaboration: [
-    "Conducted code reviews and maintained high code quality on the Voizzit international team.",
-    "Delivered enterprise automation integrating HR, recruitment, finance, and operations workflows across 4 applications.",
-    // TODO: Add mentoring scope (juniors coached, review cadence) when available
-    // TODO: Add stakeholder forums / product partners if shareable
-  ],
-  reliability: [
-    "Engineered an automated email service with scheduling, retries, and fault-tolerant handling — 99.9% delivery reliability.",
-    "Helped ship ATM operations platforms serving 60,000+ daily users and reducing service calls by 40%.",
-    // TODO: Add on-call / incident ownership examples when available
-  ],
-};

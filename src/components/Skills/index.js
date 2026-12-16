@@ -1,144 +1,183 @@
 import React from "react";
-import styled from "styled-components";
-import { alsoWorkedWith, skills } from "../../data/constants";
+import styled, { keyframes } from "styled-components";
+import { skills } from "../../data/constants";
 import ScrollReveal from "../ScrollReveal";
-import { useTheme } from "styled-components";
 
-const Container = styled.section`
+const Container = styled.div`
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
   align-items: center;
   width: 100%;
-  padding: 64px 20px;
+  padding: 16px 0 24px;
   box-sizing: border-box;
-  scroll-margin-top: 72px;
 `;
 
 const Wrapper = styled.div`
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
   width: 100%;
-  max-width: 1120px;
-`;
+  max-width: 1100px;
+  gap: 12px;
+  padding: 0 24px;
+  box-sizing: border-box;
 
-const Eyebrow = styled.div`
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #a78bfa;
-  margin-bottom: 10px;
-`;
+  @media (max-width: 768px) {
+    padding: 0 20px;
+  }
 
-const Title = styled.h2`
-  margin: 0;
-  font-size: 28px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: ${({ theme }) => theme.text_primary};
-`;
-
-const Desc = styled.p`
-  margin: 12px 0 28px;
-  font-size: 15.5px;
-  line-height: 1.65;
-  color: ${({ theme }) => theme.text_secondary};
-  max-width: 60ch;
-`;
-
-const SkillsContainer = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-`;
-
-const Skill = styled.div`
-  background: ${({ theme }) => theme.card};
-  border: 1px solid ${({ theme }) => theme.border || "rgba(255,255,255,.08)"};
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-  border-radius: 16px;
-  padding: 20px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    border-color: rgba(139, 92, 246, 0.45);
+  @media (max-width: 500px) {
+    padding: 0 20px;
   }
 `;
 
-const SkillTitle = styled.h3`
-  margin: 0 0 14px;
-  font-size: 15px;
-  font-weight: 700;
+export const Title = styled.div`
+  font-size: 42px;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 20px;
   color: ${({ theme }) => theme.text_primary};
-  text-align: left;
+  @media (max-width: 768px) {
+    margin-top: 12px;
+    font-size: 32px;
+  }
+`;
+
+export const Desc = styled.div`
+  font-size: 18px;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 8px;
+  line-height: 1.5;
+  color: ${({ theme }) => theme.text_secondary};
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+`;
+
+const SkillsContainer = styled.div`
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  gap: 25px;
+  justify-content: center;
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    gap: 16px;
+  }
+`;
+
+const popIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+`;
+
+const Skill = styled.div`
+  width: 100%;
+  max-width: 500px;
+  background: ${({ theme }) => theme.card};
+  border: 0.1px solid #854ce6;
+  box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
+  border-radius: 16px;
+  padding: 18px 36px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-sizing: border-box;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(133, 76, 230, 0.2);
+  }
+
+  @media (max-width: 768px) {
+    max-width: 100%;
+    padding: 16px 20px;
+  }
+`;
+
+const SkillTitle = styled.h2`
+  font-size: 28px;
+  font-weight: 600;
+  color: ${({ theme }) => theme.text_secondary};
+  margin-bottom: 20px;
+  text-align: center;
+
+  @media (max-width: 768px) {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
 `;
 
 const SkillList = styled.div`
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
+  margin-bottom: 20px;
 `;
 
 const SkillItem = styled.div`
-  height: 40px;
-  font-size: 14px;
-  font-weight: 500;
-  color: ${({ theme }) =>
-    theme.bg === "#F7F7FB" ? theme.text_primary : "#ede9fe"};
-  border: 1px solid ${({ theme }) => theme.border || "rgba(255,255,255,.08)"};
-  border-radius: 999px;
-  padding: 0 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: ${({ theme }) =>
-    theme.bg === "#F7F7FB" ? "rgba(109,40,217,.04)" : "rgba(255,255,255,.03)"};
-`;
-
-const IconTile = styled.span`
-  width: 20px;
-  height: 20px;
-  display: inline-flex;
+  font-size: 16px;
+  font-weight: 400;
+  color: ${({ theme }) => theme.text_primary + 80};
+  border: 1px solid ${({ theme }) => theme.text_primary + 80};
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  overflow: hidden;
+  gap: 8px;
+  animation: ${popIn} 0.45s ease both;
+  animation-delay: ${({ delay }) => `${delay}ms`};
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px) scale(1.04);
+    border-color: ${({ theme }) => theme.primary};
+    background: ${({ theme }) =>
+      theme.bg === "#FFFFFF"
+        ? "rgba(133, 76, 230, 0.06)"
+        : "rgba(133, 76, 230, 0.12)"};
+  }
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
 `;
 
 const SkillImage = styled.img`
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
-  filter: ${({ $invert }) => ($invert ? "invert(1)" : "none")};
-`;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.25s ease;
 
-const Also = styled.p`
-  margin: 20px 0 0;
-  font-size: 14px;
-  color: ${({ theme }) => theme.text_secondary};
-  line-height: 1.5;
-
-  strong {
-    color: ${({ theme }) => theme.text_primary};
+  ${SkillItem}:hover & {
+    transform: rotate(-8deg) scale(1.12);
   }
 `;
 
 const Skills = () => {
-  const theme = useTheme();
-  const isDark = theme.bg !== "#F7F7FB" && theme.bg !== "#FFFFFF";
-
   return (
     <Container id="skills">
       <Wrapper>
         <ScrollReveal>
-          <Eyebrow>Stack</Eyebrow>
           <Title>Skills</Title>
           <Desc>
-            Full stack across React/Next.js and NestJS/Node.js, plus cloud,
-            data, and production RAG — refined through 6+ years of shipping
-            enterprise software.
+            Technologies I work with across frontend, backend, mobile, and cloud
+            — refined through 6+ years of shipping production software.
           </Desc>
         </ScrollReveal>
         <SkillsContainer>
@@ -146,19 +185,10 @@ const Skills = () => {
             <Skill key={skill.title}>
               <SkillTitle>{skill.title}</SkillTitle>
               <SkillList>
-                {skill.skills.map((item) => (
-                  <SkillItem key={item.name}>
-                    {!item.textOnly && item.image ? (
-                      <IconTile>
-                        <SkillImage
-                          src={item.image}
-                          alt=""
-                          width={16}
-                          height={16}
-                          loading="lazy"
-                          $invert={Boolean(item.darkInvert && isDark)}
-                        />
-                      </IconTile>
+                {skill.skills.map((item, itemIndex) => (
+                  <SkillItem key={item.name} delay={itemIndex * 40}>
+                    {item.image && !item.textOnly ? (
+                      <SkillImage src={item.image} alt="" />
                     ) : null}
                     {item.name}
                   </SkillItem>
@@ -167,9 +197,6 @@ const Skills = () => {
             </Skill>
           ))}
         </SkillsContainer>
-        <Also>
-          <strong>Also worked with:</strong> {alsoWorkedWith.join(", ")}
-        </Also>
       </Wrapper>
     </Container>
   );

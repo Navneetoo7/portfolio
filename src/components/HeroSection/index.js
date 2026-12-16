@@ -8,21 +8,16 @@ import {
   Eyebrow,
   Title,
   SubTitle,
-  StatGrid,
-  StatCell,
-  StatValue,
-  StatLabel,
+  ProofRow,
+  ProofPill,
   CtaRow,
-  PrimaryButton,
+  ResumeButton,
   SecondaryButton,
-  GithubTextLink,
-  HeroBg,
   AvatarWrap,
   AmbientGlow,
 } from "./HeroStyle";
 import ChangedOne from "../../images/profile_image.png";
 import { Bio } from "../../data/constants";
-import HeroBgAnimation from "../HeroBgAnimation";
 
 const HeroSection = () => {
   return (
@@ -32,38 +27,32 @@ const HeroSection = () => {
         <HeroInnerContainer>
           <HeroLeftContainer id="Left">
             <Eyebrow>{Bio.eyebrow}</Eyebrow>
-            <HeroRightContainer className="mobile-photo" id="RightMobile">
-              <AvatarWrap>
-                <HeroBg aria-hidden="true">
-                  <HeroBgAnimation />
-                </HeroBg>
-                <Img
-                  src={ChangedOne}
-                  alt={`${Bio.name} — Full Stack Developer (Backend Specialist)`}
-                  width={120}
-                  height={120}
-                  loading="eager"
-                  decoding="async"
-                />
-              </AvatarWrap>
-            </HeroRightContainer>
+            <AvatarWrap className="mobile-photo">
+              <Img
+                src={ChangedOne}
+                alt={`${Bio.name} — Full Stack Developer (Backend Specialist)`}
+                width={130}
+                height={130}
+                loading="eager"
+                decoding="async"
+              />
+            </AvatarWrap>
             <Title>{Bio.headline}</Title>
             <SubTitle>{Bio.description}</SubTitle>
-            <StatGrid aria-label="Key proof points">
+            <ProofRow aria-label="Key proof points">
               {Bio.proofStats.map((stat) => (
-                <StatCell key={stat.label}>
-                  <StatValue>{stat.value}</StatValue>
-                  <StatLabel>{stat.label}</StatLabel>
-                </StatCell>
+                <ProofPill key={stat.label}>
+                  <strong>{stat.value}</strong> {stat.label}
+                </ProofPill>
               ))}
-            </StatGrid>
+            </ProofRow>
             <CtaRow>
-              <PrimaryButton
+              <ResumeButton
                 href={Bio.resume}
                 download="Navneet-Chaurasiya-Backend-Tech-Lead-Resume.pdf"
               >
                 Download Resume (PDF)
-              </PrimaryButton>
+              </ResumeButton>
               <SecondaryButton href={`mailto:${Bio.email}`}>
                 Email Me
               </SecondaryButton>
@@ -75,21 +64,10 @@ const HeroSection = () => {
                 LinkedIn
               </SecondaryButton>
             </CtaRow>
-            <GithubTextLink
-              href={Bio.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub profile"
-            >
-              GitHub →
-            </GithubTextLink>
           </HeroLeftContainer>
 
-          <HeroRightContainer className="desktop-photo" id="Right">
+          <HeroRightContainer id="Right" className="desktop-photo">
             <AvatarWrap>
-              <HeroBg aria-hidden="true">
-                <HeroBgAnimation />
-              </HeroBg>
               <Img
                 src={ChangedOne}
                 alt=""

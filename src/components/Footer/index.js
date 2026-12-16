@@ -5,73 +5,78 @@ import { Bio } from "../../data/constants";
 
 const FooterContainer = styled.div`
   width: 100%;
-  padding: 40px 20px;
+  padding: 2rem 0;
   display: flex;
   justify-content: center;
-  border-top: 1px solid
-    ${({ theme }) =>
-      theme.bg === "#F7F7FB" ? theme.border : "rgba(255, 255, 255, 0.06)"};
 `;
 
 const FooterWrapper = styled.footer`
   width: 100%;
-  max-width: 1120px;
+  max-width: 1200px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   align-items: center;
+  padding: 1rem;
   color: ${({ theme }) => theme.text_primary};
 `;
 
-const Logo = styled.p`
-  margin: 0;
-  font-weight: 700;
-  font-size: 18px;
-  color: #a78bfa;
+const Logo = styled.h1`
+  font-weight: 600;
+  font-size: 20px;
+  color: ${({ theme }) => theme.primary};
 `;
 
 const Nav = styled.nav`
+  width: 100%;
+  max-width: 800px;
+  margin-top: 0.5rem;
   display: flex;
-  flex-wrap: wrap;
-  gap: 14px 18px;
+  flex-direction: row;
+  gap: 2rem;
   justify-content: center;
+  @media (max-width: 768px) {
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+  }
 `;
 
 const NavLink = styled.a`
   color: ${({ theme }) => theme.text_primary};
   text-decoration: none;
-  font-size: 14px;
-
+  font-size: 1.2rem;
+  transition: color 0.2s ease-in-out;
   &:hover {
-    color: #a78bfa;
+    color: ${({ theme }) => theme.primary};
+  }
+  @media (max-width: 768px) {
+    font-size: 1rem;
   }
 `;
 
 const SocialMediaIcons = styled.div`
   display: flex;
-  gap: 8px;
+  margin-top: 1rem;
 `;
 
 const SocialMediaIcon = styled.a`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  display: inline-block;
+  margin: 0 1rem;
+  font-size: 1.5rem;
   color: ${({ theme }) => theme.text_primary};
-  border: 1px solid ${({ theme }) => theme.border || "rgba(255,255,255,.08)"};
-
+  transition: color 0.2s ease-in-out;
   &:hover {
-    color: #a78bfa;
-    border-color: #a78bfa;
+    color: ${({ theme }) => theme.primary};
   }
 `;
 
 const Copyright = styled.p`
-  margin: 0;
-  font-size: 13px;
-  color: #8e89a3;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: ${({ theme }) => theme.soft2};
   text-align: center;
 `;
 
@@ -83,7 +88,6 @@ function Footer() {
         <Nav>
           <NavLink href="#about">About</NavLink>
           <NavLink href="#experience">Experience</NavLink>
-          <NavLink href="#leadership">Leadership</NavLink>
           <NavLink href="#projects">Projects</NavLink>
           <NavLink href="#skills">Skills</NavLink>
           <NavLink href="#education">Education</NavLink>
@@ -96,7 +100,7 @@ function Footer() {
             rel="noreferrer"
             aria-label="GitHub profile"
           >
-            <GitHubIcon fontSize="small" />
+            <GitHubIcon />
           </SocialMediaIcon>
           <SocialMediaIcon
             href={Bio.linkedin}
@@ -104,7 +108,7 @@ function Footer() {
             rel="noreferrer"
             aria-label="LinkedIn profile"
           >
-            <LinkedInIcon fontSize="small" />
+            <LinkedInIcon />
           </SocialMediaIcon>
         </SocialMediaIcons>
         <Copyright>

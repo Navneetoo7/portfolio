@@ -2,85 +2,108 @@ import { Link as LinkR } from "react-router-dom";
 import styled from "styled-components";
 
 export const Nav = styled.div`
+  background-color: ${({ theme }) => theme.card_light};
   height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 1rem;
   position: sticky;
   top: 0;
-  z-index: 100;
-  backdrop-filter: blur(12px);
-  background: ${({ theme }) =>
-    theme.bg === "#F7F7FB" ? "rgba(247, 247, 251, 0.85)" : "rgba(10, 9, 16, 0.8)"};
-  border-bottom: 1px solid
-    ${({ theme }) =>
-      theme.bg === "#F7F7FB" ? theme.border : "rgba(255, 255, 255, 0.06)"};
+  z-index: 10;
+  @media (max-width: 960px) {
+    trastion: 0.8s all ease;
+  }
+  @media (max-width: 768px) {
+    height: 48px;
+  }
 `;
-
 export const NavbarContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 100%;
+  z-index: 1;
   width: 100%;
-  padding: 0 20px;
-  max-width: 1120px;
-  gap: 12px;
+  padding: 0 16px;
+  max-width: 1200px;
+  background-color: ${({ theme }) => theme.card_light};
 `;
 
 export const NavLogo = styled(LinkR)`
-  flex: 0 0 auto;
+  width: 80%;
+  padding: 0 6px;
   display: flex;
+  justify-content: start;
   align-items: center;
   text-decoration: none;
   color: ${({ theme }) => theme.text_primary};
-`;
+  @media (max-width: 640px) {
+    padding: 0 0px;
+  }
 
+  svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  @media (max-width: 768px) {
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+`;
 export const Span = styled.div`
   padding: 0 4px;
-  font-weight: 700;
+  font-weight: bold;
   font-size: 16px;
   color: ${({ theme }) => theme.text_primary};
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+  }
 `;
 
 export const ThemeButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid ${({ theme }) => theme.border || "rgba(255,255,255,.1)"};
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  margin-right: 12px;
+  border-radius: 12px;
+  border: 1.8px solid ${({ theme }) => theme.primary};
   background: transparent;
-  color: ${({ theme }) => theme.text_primary};
+  color: ${({ theme }) => theme.primary};
   cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
 
   &:hover {
-    border-color: #a78bfa;
-    color: #a78bfa;
+    background: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.white};
+    transform: translateY(-1px);
   }
 
-  &:focus-visible {
-    outline: 2px solid #a78bfa;
-    outline-offset: 2px;
+  @media screen and (max-width: 768px) {
+    height: 30px;
+    padding: 0 8px;
+    margin-right: 0;
+    font-size: 12px;
+    border-radius: 10px;
   }
 `;
-
-export const GhostIconButton = styled(ThemeButton)``;
-
 export const NavItems = styled.ul`
-  flex: 1 1 auto;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
-  margin: 0;
-  padding: 0;
+  gap: 32px;
+  padding: 0 6px;
   list-style: none;
-
-  @media screen and (max-width: 900px) {
-    gap: 14px;
-  }
 
   @media screen and (max-width: 768px) {
     display: none;
@@ -90,48 +113,53 @@ export const NavItems = styled.ul`
 export const NavLink = styled.a`
   color: ${({ theme }) => theme.text_primary};
   font-weight: 500;
-  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
   text-decoration: none;
-
-  &:hover {
-    color: #a78bfa;
+  :hover {
+    color: ${({ theme }) => theme.primary};
   }
 
-  &:focus-visible {
-    outline: 2px solid #a78bfa;
-    outline-offset: 3px;
+  &.active {
+    border-bottom: 2px solid ${({ theme }) => theme.primary};
   }
 `;
 
 export const GitHubButton = styled.a`
+  border: 1.8px solid ${({ theme }) => theme.primary};
+  justify-content: center;
   display: inline-flex;
   align-items: center;
   height: 36px;
-  padding: 0 14px;
-  border-radius: 10px;
-  background: ${({ theme }) => theme.primary};
-  color: #fff;
-  font-size: 13px;
+  border-radius: 12px;
+  color: ${({ theme }) => theme.primary};
+  cursor: pointer;
+  padding: 0 16px;
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
-
-  &:hover {
-    opacity: 0.92;
+  font-size: 14px;
+  background: transparent;
+  transition: all 0.2s ease-in-out;
+  :hover {
+    background: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.white};
+    transform: translateY(-1px);
   }
-
-  &:focus-visible {
-    outline: 2px solid #a78bfa;
-    outline-offset: 2px;
+  @media screen and (max-width: 768px) {
+    height: 30px;
+    font-size: 12px;
+    border-radius: 10px;
   }
 `;
 
 export const ButtonContainer = styled.div`
-  flex: 0 0 auto;
+  width: 80%;
+  height: 100%;
   display: flex;
+  justify-content: end;
   align-items: center;
-  gap: 8px;
-
+  padding: 0 6px;
+  gap: 4px;
   @media screen and (max-width: 768px) {
     display: none;
   }
@@ -139,52 +167,116 @@ export const ButtonContainer = styled.div`
 
 export const MobileIcon = styled.div`
   display: none;
-
   @media screen and (max-width: 768px) {
     display: flex;
     align-items: center;
-    gap: 8px;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translateX(-16px);
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: ${({ theme }) => theme.text_primary};
   }
 `;
 
 export const MobileMenu = styled.div`
-  display: ${({ isOpen }) => (isOpen ? "flex" : "none")};
+  display: flex;
   flex-direction: column;
-  position: fixed;
-  inset: 0;
-  padding: 88px 24px 32px;
-  background: ${({ theme }) => theme.bg};
-  z-index: 90;
-  overflow-y: auto;
+  justify-content: center;
+  gap: 16px;
+  position: absolute;
+  top: 56px;
+  right: 0;
+  width: 100%;
+  padding: 12px 40px 24px 40px;
+  background: ${({ theme }) => theme.card_light + 99};
+  transition: all 0.6s ease-in-out;
+  transform: ${({ isOpen }) =>
+    isOpen ? "translateY(0)" : "translateY(-100%)"};
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.2);
+  opacity: ${({ isOpen }) => (isOpen ? "100%" : "0")};
+  z-index: ${({ isOpen }) => (isOpen ? "1000" : "-1000")};
+
+  @media screen and (max-width: 768px) {
+    top: 48px;
+  }
+`;
+
+export const MobileMenuItems = styled.ul`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  list-style: none;
+  width: 100%;
+  height: 100%;
+`;
+
+export const MobileMenuLink = styled(LinkR)`
+  color: ${({ theme }) => theme.text_primary};
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+  :hover {
+    color: ${({ theme }) => theme.primary};
+  }
+
+  &.active {
+    border-bottom: 2px solid ${({ theme }) => theme.primary};
+  }
+`;
+
+export const MobileMenuButton = styled.a`
+  border: 1.8px solid ${({ theme }) => theme.primary};
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  border-radius: 12px;
+  color: ${({ theme }) => theme.primary};
+  cursor: pointer;
+  padding: 0 16px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+  background: transparent;
+  transition: all 0.2s ease-in-out;
+
+  :hover {
+    background: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.white};
+    transform: translateY(-1px);
+  }
 `;
 
 export const MobileLink = styled.a`
   color: ${({ theme }) => theme.text_primary};
-  font-size: 20px;
-  font-weight: 600;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
   text-decoration: none;
-  padding: 14px 0;
-  border-bottom: 1px solid
-    ${({ theme }) =>
-      theme.bg === "#F7F7FB" ? theme.border : "rgba(255, 255, 255, 0.06)"};
+  :hover {
+    color: ${({ theme }) => theme.primary};
+  }
+
+  &.active {
+    border-bottom: 2px solid ${({ theme }) => theme.primary};
+  }
 `;
 
-export const MobileResume = styled.a`
-  margin-top: auto;
-  display: inline-flex;
+export const MobileNavLogo = styled(LinkR)`
+  width: 80%;
+  padding: 0 6px;
+  display: flex;
+  justify-content: start;
   align-items: center;
-  justify-content: center;
-  height: 52px;
-  border-radius: 12px;
-  background: #7c3aed;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 600;
   text-decoration: none;
-  flex-shrink: 0;
+  @media (max-width: 640px) {
+    padding: 0 0px;
+  }
 `;
-
-export const MobileMenuButton = GitHubButton;
-export const MobileMenuItems = styled.div``;
-export const MobileMenuLink = MobileLink;
-export const MobileNavLogo = NavLogo;

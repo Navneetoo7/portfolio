@@ -1,0 +1,16 @@
+{
+  "short_name": "Navneet",
+  "name": "Navneet Chaurasiya | AI Full Stack Developer — Backend Specialist",
+  "icons": [
+    {
+      "src": "HeroImage.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#854CE6",
+  "background_color": "#191924",
+  "description": "Dubai-based AI Full Stack Developer specialised in backend systems — 6+ years in NestJS, Node.js, TypeScript, React/Next.js, PostgreSQL, Redis, Azure/AWS, and production RAG systems."
+}
