@@ -1,6 +1,6 @@
 {
   "short_name": "Navneet",
-  "name": "Navneet Chaurasiya | AI Full Stack Developer",
+  "name": "Navneet Chaurasiya | Backend Tech Lead & AI Backend Engineer",
   "icons": [
     {
       "src": "HeroImage.jpg",
@@ -11,6 +11,6 @@
   "start_url": ".",
   "display": "standalone",
   "theme_color": "#854CE6",
-  "background_color": "#ffffff",
-  "description": "AI Full Stack Developer with 5+ years of experience building scalable web and mobile products."
+  "background_color": "#191924",
+  "description": "Dubai-based Backend Tech Lead / AI Backend Engineer with 6+ years in NestJS, Node.js, PostgreSQL, Redis, Azure/AWS, and production RAG systems."
 }
